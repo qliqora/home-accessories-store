@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Verde Living — Home Accessories Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* BRAND PALETTE — strictly two colours: cream beige (the white-like cream)
+     and premium dark green. Every value is a tint or shade of one of the two. */
+  --bg:#FBF8F0;
+  --bg-soft:#F5F0E4;
+  --bg-deep:#EAE2CF;
+  --surface:#F5F0E4;
+  --surface-2:#F1EBDB;
+  --sand:#E6DCC4;
+  --green:#1E3D2C;
+  --green-2:#2A5340;
+  --green-soft:#E3E9DB;
+  --ink:#1E332A;
+  --muted:#68766A;
+  --line:#E3D9C0;
+  --accent:#2A5340;
+  --cream-deep:#DCD2B6;
+  --shadow:0 18px 42px rgba(30,61,44,.14);
+  --shadow-sm:0 6px 18px rgba(30,61,44,.10);
+  --radius:18px;
+  --ease-spring:cubic-bezier(.22,1.28,.36,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14231B;
+    --bg-soft:#1A2C21;
+    --bg-deep:#0E1A12;
+    --surface:#1E332A;
+    --surface-2:#27402F;
+    --sand:#3E5C48;
+    --green-soft:#263B2C;
+    --ink:#F4F0E0;
+    --muted:#B2BFA6;
+    --line:#2F4A38;
+    --accent:#A9C6A2;
+    --cream-deep:#DCD2B6;
+    --shadow:0 18px 42px rgba(0,0,0,.42);
+    --shadow-sm:0 6px 18px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400;letter-spacing:.01em}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05;margin:0;color:var(--green);letter-spacing:.005em}
+@media (prefers-color-scheme: dark){h1,h2,h3{color:#F4F0E0}}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,[role="button"]{min-height:44px;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+
+/* Two-colour grade — pulls every photo into cream beige + deep green only */
+.grade{position:relative;overflow:hidden}
+.grade img{filter:sepia(.16) saturate(.58) contrast(1.03) brightness(1.07) hue-rotate(10deg)}
+.grade::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(250,246,236,.62),rgba(233,237,224,.22) 48%,rgba(30,61,44,.44));mix-blend-mode:color;opacity:.5;pointer-events:none}
+
+/* ============ ENTRANCE — THE DOOR (animation unchanged; colours cream + green only) ============ */
+.entrance{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#FFFEF9 0%,var(--bg) 46%,var(--bg-soft) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px calc(20px + env(safe-area-inset-bottom));overflow:hidden;transition:opacity .9s ease,visibility .9s}
+.entrance.gone{opacity:0;visibility:hidden;pointer-events:none}
+.entrance::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 280px at 50% -70px,rgba(220,210,182,.55),transparent 65%),radial-gradient(420px 240px at 92% 88%,rgba(220,210,182,.35),transparent 62%);pointer-events:none}
+.ent-logo{text-align:center;position:relative;z-index:3;animation:riseIn 1s var(--ease-out) both;margin-bottom:22px}
+.ent-mark{width:74px;height:74px;margin:0 auto 12px;border-radius:22px;background:var(--green);display:grid;place-items:center;box-shadow:var(--shadow)}
+.ent-mark svg{width:44px;height:44px}
+.ent-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,11vw,4.2rem);font-weight:700;color:var(--green);line-height:1;letter-spacing:.01em}
+.ent-name em{font-style:italic;font-weight:600;color:var(--accent)}
+.ent-tag{font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:10px}
+.door-stage{perspective:1100px;position:relative;z-index:2;animation:riseIn 1.1s var(--ease-out) .5s both}
+.door-frame{width:min(300px,80vw);aspect-ratio:248/330;position:relative;transform-style:preserve-3d;transition:transform 2.1s cubic-bezier(.5,0,.2,1)}
+.entrance.opening .door-frame{transform:scale(2.6) translateY(6%)}
+.door-arch{position:absolute;inset:-16px -16px 0;border:10px solid var(--sand);border-bottom:none;border-radius:150px 150px 0 0;background:linear-gradient(180deg,rgba(255,253,246,.5),transparent 40%);box-shadow:inset 0 0 0 2px var(--line),var(--shadow-sm)}
+.door-glow{position:absolute;inset:6px 6px 0;border-radius:130px 130px 0 0;background:radial-gradient(80% 70% at 50% 42%,#FFFEF9,#FBF7EC 55%,#EFE7D0);opacity:.25;transition:opacity 1.1s ease .35s}
+.entrance.opening .door-glow{opacity:1}
+.door-leaf{position:absolute;top:6px;bottom:0;width:calc(50% - 1px);background:linear-gradient(105deg,#26503A,var(--green) 45%,#173325);border:1px solid #122A1D;box-shadow:inset 0 0 0 3px rgba(245,238,218,.35),inset 0 -30px 40px rgba(0,0,0,.25);transition:transform 1.7s cubic-bezier(.6,.02,.25,1);z-index:2}
+.door-leaf.left{left:6px;border-radius:120px 6px 0 0;transform-origin:left center}
+.door-leaf.right{right:6px;border-radius:6px 120px 0 0;transform-origin:right center}
+.door-leaf::before,.door-leaf::after{content:"";position:absolute;left:16%;right:16%;border:1.5px solid rgba(245,238,218,.45);border-radius:6px}
+.door-leaf::before{top:16%;height:30%}
+.door-leaf::after{top:56%;height:32%}
+.door-leaf.left::before,.door-leaf.left::after{border-radius:60px 4px 4px 4px}
+.door-leaf.right::before,.door-leaf.right::after{border-radius:4px 60px 4px 4px}
+.entrance.opening .door-leaf.left{transform:rotateY(-102deg)}
+.entrance.opening .door-leaf.right{transform:rotateY(102deg)}
+.knob{position:absolute;top:52%;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFEF9,#E9E1CB 55%,#C9BFA4);box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:3}
+.door-leaf.left .knob{right:9px}
+.door-leaf.right .knob{left:9px}
+.door-step{position:absolute;left:-24px;right:-24px;bottom:-13px;height:14px;background:linear-gradient(180deg,var(--sand),var(--bg-deep));border-radius:4px;box-shadow:var(--shadow-sm)}
+.ent-hint{margin-top:34px;position:relative;z-index:3;text-align:center;animation:riseIn 1s var(--ease-out) .7s both}
+.ent-btn{background:var(--green);color:#F5EEDA;border:none;border-radius:999px;padding:0 30px;min-height:52px;font-weight:600;letter-spacing:.06em;font-size:.95rem;box-shadow:var(--shadow);animation:pulseBtn 2.4s ease-in-out infinite;transition:transform .2s var(--ease-out)}
+.ent-btn:active{transform:scale(.96)}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(30,61,44,.28),var(--shadow)}50%{box-shadow:0 0 0 12px rgba(30,61,44,0),var(--shadow)}}
+.ent-hint p{font-size:.8rem;color:var(--muted);margin:10px 0 0;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+
+/* Gate row — the big door alone, centred, with nothing beside it */
+.gate-row{display:flex;flex-direction:row;align-items:center;justify-content:center;position:relative;z-index:2;width:100%}
+
+/* Entrance on phones — MOBILE FIRST: big name + logo above, one BIG centred gate,
+   then one small "Open the door" line. Nothing touches an edge. */
+@media(max-width:640px){
+  .entrance{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:30px 18px calc(24px + env(safe-area-inset-bottom))}
+  .ent-logo{margin-bottom:20px}
+  .ent-mark{width:66px;height:66px;border-radius:19px;margin-bottom:11px}
+  .ent-mark svg{width:39px;height:39px}
+  .ent-name{font-size:clamp(2.85rem,13.5vw,3.5rem)}
+  .ent-tag{margin-top:8px;font-size:.57rem;letter-spacing:.38em}
+  .gate-row{flex-direction:column;padding:0;width:100%;max-width:100%;align-items:center}
+  .door-stage{flex:none}
+  .door-frame{width:min(292px,79vw)}
+  .door-arch{inset:-12px -12px 0;border-width:8px}
+  .door-step{left:-14px;right:-14px}
+  .ent-hint{margin-top:20px}
+}
+
+/* ============ APP SHELL ============ */
+#app{opacity:0;transform:scale(1.035);transition:opacity 1s ease .1s,transform 1.2s var(--ease-out) .1s}
+#app.entered{opacity:1;transform:none}
+.announce{background:var(--green);color:#F1E8CF;text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;font-weight:500}
+
+/* Header — two-tier: brand row + nav row */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 6px}
+.logo{display:flex;align-items:center;gap:11px;min-height:48px}
+.logo-mark{width:44px;height:44px;flex:none;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:transform .5s var(--ease-spring)}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.logo-mark svg{width:25px;height:25px}
+.logo-text{line-height:1}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--green);letter-spacing:.01em;white-space:nowrap}
+@media (prefers-color-scheme: dark){.logo-name{color:#F4F0E0}}
+.logo-name em{font-style:italic;font-weight:600;color:var(--accent)}
+.logo-tag{display:block;font-size:.55rem;letter-spacing:.36em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.header-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;position:relative;color:var(--green);transition:transform .2s var(--ease-out),border-color .2s,background .2s}
+@media (prefers-color-scheme: dark){.icon-btn{color:#F4F0E0}}
+.icon-btn:hover{border-color:var(--accent);background:var(--surface-2)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:21px;height:21px}
+.cart-count{position:absolute;top:-4px;right:-3px;background:var(--accent);color:#FFF8E8;font-size:.68rem;font-weight:700;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+.cart-count.bump{animation:bump .45s var(--ease-spring)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.nav-row{display:none}
+@media(min-width:900px){
+  .nav-row{display:flex;justify-content:center;gap:34px;padding:2px 0 10px}
+  .nav-row a{padding:6px 2px;color:var(--muted);font-weight:500;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;position:relative;cursor:pointer;transition:color .25s}
+  .nav-row a::after{content:"";position:absolute;left:50%;bottom:0;height:2px;width:0;background:var(--accent);border-radius:2px;transition:width .32s var(--ease-out),left .32s var(--ease-out)}
+  .nav-row a:hover,.nav-row a.on{color:var(--green)}
+  @media (prefers-color-scheme: dark){.nav-row a:hover,.nav-row a.on{color:#F4F0E0}}
+  .nav-row a:hover::after,.nav-row a.on::after{width:100%;left:0}
+}
+
+/* Pages */
+.page{display:none}
+.page.active{display:block;animation:pageIn .6s var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ============ ANIMATION SYSTEM ============ */
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transition:opacity .8s ease,transform .85s var(--ease-out)}
+.rv-up{transform:translateY(30px)}
+.rv-left{transform:translateX(-38px)}
+.rv-right{transform:translateX(38px)}
+.rv-zoom{transform:scale(.88)}
+.rv-blur{transform:translateY(18px);filter:blur(8px)}
+.rv-flip{transform:perspective(800px) rotateX(16deg) translateY(18px)}
+.rv.in{opacity:1;transform:none;filter:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+/* ============ HERO — arch layout ============ */
+.hero{padding:30px 0 10px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 300px at 85% -40px,rgba(255,254,249,.55),transparent 65%),radial-gradient(500px 260px at 0% 110%,rgba(30,61,44,.07),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:center;position:relative}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}.hero{padding:52px 0 20px}}
+.eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--accent)}
+.hero h1{font-size:clamp(2.7rem,10vw,4.6rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:1.03rem;color:var(--muted);max-width:46ch;margin:18px 0 26px;font-weight:300}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 26px;min-height:52px;border-radius:999px;border:1px solid transparent;font-weight:600;letter-spacing:.04em;font-size:.95rem;transition:transform .2s var(--ease-out),background .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--green);color:#F5EEDA;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--green-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+.hero-points span{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;color:var(--muted);font-weight:500}
+.hero-points svg{width:16px;height:16px;color:var(--accent);flex:none}
+.hero-visual{position:relative}
+.hero-arch{border-radius:190px 190px 22px 22px;aspect-ratio:4/4.6;box-shadow:var(--shadow);border:8px solid var(--surface)}
+@media(min-width:920px){.hero-arch{aspect-ratio:4/4.9}}
+.hero-arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease-out)}
+.hero-visual:hover .hero-arch img{transform:scale(1.05)}
+.hero-chip{position:absolute;display:flex;align-items:center;gap:10px;background:color-mix(in srgb, var(--surface) 94%, transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);animation:floaty 5.5s ease-in-out infinite;z-index:2}
+.hero-chip b{font-family:'Cormorant Garamond',serif;color:var(--green);font-size:1rem;line-height:1.1;display:block}
+@media (prefers-color-scheme: dark){.hero-chip b{color:#F4F0E0}}
+.hero-chip span{font-size:.74rem;color:var(--muted);font-weight:500}
+.hero-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.hero-chip.one{left:-6px;top:16%}
+.hero-chip.two{right:-4px;bottom:10%;animation-delay:1.4s}
+@media(min-width:920px){.hero-chip.one{left:-26px}.hero-chip.two{right:-20px}}
+
+/* ============ WELCOME — the simple first page inside the gate ============ */
+.welcome-hero{background:linear-gradient(180deg,#FFFEF9 0%,var(--bg) 58%,var(--bg-soft) 100%);padding:0;text-align:center}
+.welcome-hero::before{display:none}
+.strap{position:absolute;left:-12%;width:124%;border-radius:999px;background:var(--green);pointer-events:none;z-index:0}
+.strap-1{top:52px;height:20px;transform:rotate(-2.4deg)}
+.strap-2{top:86px;height:8px;transform:rotate(-2.4deg);background:var(--green-2)}
+.strap-3{bottom:44px;height:12px;transform:rotate(1.5deg);opacity:.88}
+.decor{position:absolute;border:2px solid var(--green);opacity:.13;pointer-events:none;z-index:0}
+.decor-arch{width:138px;height:180px;border-radius:80px 80px 0 0;left:5%;top:210px}
+.decor-ring{width:104px;height:104px;border-radius:50%;right:6%;top:250px}
+.decor-arch2{width:84px;height:110px;border-radius:48px 48px 0 0;right:10%;bottom:110px;opacity:.09}
+.decor-ring2{width:58px;height:58px;border-radius:50%;left:9%;bottom:150px;opacity:.09}
+@media(max-width:640px){
+  .decor-arch{width:92px;height:122px;left:-26px;top:230px}
+  .decor-ring{width:70px;height:70px;right:-18px;top:270px}
+  .decor-arch2{display:none}
+  .decor-ring2{left:-14px;bottom:120px}
+  .strap-1{top:40px;height:16px}
+  .strap-2{top:66px}
+}
+.welcome-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:138px 18px 108px}
+@media(max-width:640px){.welcome-inner{padding:118px 18px 96px}}
+.welcome-inner .ornament{margin:0 auto}
+.welcome-name{font-size:clamp(2.9rem,11vw,4.4rem);margin-top:16px}
+.welcome-name em{font-style:italic;color:var(--accent)}
+.welcome-tag{font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 0 0}
+.w-line{width:76px;height:4px;border-radius:2px;background:var(--green);margin:32px 0 0}
+.welcome-line1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(1.55rem,6.2vw,2.05rem);color:var(--green);margin:30px 0 0;line-height:1.2}
+@media (prefers-color-scheme: dark){.welcome-line1{color:#F4F0E0}}
+.w-thin{width:180px;max-width:58vw;height:1.5px;background:var(--cream-deep);margin:28px 0 0;position:relative}
+.w-thin::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--green);transform:translate(-50%,-50%) rotate(45deg)}
+.welcome-line2{font-size:1rem;color:var(--muted);font-weight:300;letter-spacing:.02em;margin:26px 0 0}
+.welcome-ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:38px 0 0}
+.welcome-note{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 0}
+
+/* Marquee ticker */
+.marquee{background:var(--green);color:#EDE3C4;overflow:hidden;padding:11px 0;margin-top:34px;transform:rotate(-.6deg) scale(1.02)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
+.marquee span{white-space:nowrap;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:0 14px}
+.marquee i{color:var(--cream-deep);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Sections */
+.section{padding:48px 0}
+@media(min-width:900px){.section{padding:68px 0}}
+.section-head{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+@media(min-width:760px){.section-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.section-head h2{font-size:clamp(2rem,6.4vw,2.9rem)}
+.section-head h2 em,.page-head h1 em{font-style:italic;color:var(--accent)}
+.section-head p{color:var(--muted);margin:8px 0 0;max-width:52ch;font-weight:300}
+.page-head{text-align:center;padding:46px 18px 4px;max-width:720px;margin:0 auto}
+.page-head .eyebrow{justify-content:center}
+.page-head .eyebrow::after{content:"";width:28px;height:1.5px;background:var(--accent)}
+.page-head h1{font-size:clamp(2.5rem,9vw,3.6rem)}
+.page-head p{color:var(--muted);margin:14px auto 0;max-width:52ch;font-weight:300}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= PAGE 1 · THE DOOR (animation unchanged; colours cream + green only) ================= -->
+<div class="entrance" id="entrance" role="dialog" aria-label="Welcome to Verde Living">
+  <div class="ent-logo">
+    <div class="ent-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 40c0-9 1-16 6-24-8 1-14 4-18 10 6-1 9 1 12 5 3-4 6-6 12-5-4-6-10-9-18-10 5 8 6 15 6 24Z" fill="#EFE7D0"/><path d="M24 42V26" stroke="#EFE7D0" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="ent-name">Verde <em>Living</em></div>
+    <div class="ent-tag">Home Accessories</div>
+  </div>
+  <div class="gate-row">
+  <div class="door-stage">
+    <div class="door-frame" id="doorFrame">
+      <div class="door-arch" aria-hidden="true"></div>
+      <div class="door-glow" aria-hidden="true"></div>
+      <div class="door-leaf left" aria-hidden="true"><span class="knob"></span></div>
+      <div class="door-leaf right" aria-hidden="true"><span class="knob"></span></div>
+      <div class="door-step" aria-hidden="true"></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="ent-hint">
+    <button class="ent-open-line" id="enterBtn" aria-label="Open the door and enter Verde Living">Open the door</button>
+  </div>
+</div>
+<style>
+/* ============ CATEGORY CARDS ============ */
+.cat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:900px){.cat-row{grid-template-columns:repeat(4,1fr);gap:18px}}
+.cat-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.12;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease-out),box-shadow .35s}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.cat-card:hover img{transform:scale(1.09)}
+.cat-card .shade{position:absolute;inset:0;background:linear-gradient(185deg,transparent 40%,rgba(22,30,18,.68));z-index:1}
+.cat-card .lbl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px;color:#F7EFDA}
+.cat-card .lbl b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;display:block;line-height:1.1}
+.cat-card .lbl span{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#DCD0AC;font-weight:500}
+.cat-card .go{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(245,240,228,.94);color:var(--green);display:grid;place-items:center;transition:transform .35s var(--ease-spring)}
+.cat-card:hover .go{transform:rotate(45deg)}
+.cat-card .go svg{width:16px;height:16px}
+
+/* ============ PRODUCT CARDS — new design ============ */
+.search{width:100%}
+@media(min-width:760px){.search{flex:1;min-width:200px;max-width:300px;width:auto}}
+.search input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 20px;color:var(--ink);outline:none;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(30,61,44,.15)}
+.shop-tools{display:flex;flex-direction:column;gap:12px;margin:20px 0 6px}
+@media(min-width:760px){.shop-tools{flex-direction:row;align-items:center;justify-content:space-between}}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:0 18px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.9rem;font-weight:500;transition:background .3s,color .3s,border-color .3s,transform .18s var(--ease-out)}
+.chip:active{transform:scale(.93)}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--green);color:#F5EEDA;border-color:var(--green);box-shadow:var(--shadow-sm)}
+.sort-wrap{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);font-weight:500}
+.sort-wrap select{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:0 14px;box-shadow:var(--shadow-sm);cursor:pointer}
+.result-count{font-size:.88rem;color:var(--muted);margin:10px 0 16px;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:1000px}
+@media(min-width:760px){.grid{gap:18px}}
+@media(min-width:1020px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .38s var(--ease-out),box-shadow .38s}
+@media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}}
+.card.anim{animation:cardIn .65s var(--ease-spring) both;animation-delay:var(--d,0s);transform-origin:50% 100%}
+@keyframes cardIn{0%{opacity:0;transform:translateY(38px) scale(.72);filter:blur(7px)}55%{opacity:1;filter:blur(0)}78%{transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.card-img{aspect-ratio:1/1.02;overflow:hidden;background:var(--surface-2);position:relative}
+@media(min-width:760px){.card-img{aspect-ratio:1/1}}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+@media(hover:hover){.card:hover .card-img img{transform:scale(1.07)}}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--green);color:#F5EEDA;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;padding:5px 10px;border-radius:999px;font-weight:600}
+.badge.sale{background:var(--cream-deep);color:var(--green)}
+.off-tag{position:absolute;top:10px;right:10px;z-index:2;background:rgba(245,240,228,.96);color:var(--green);font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:999px}
+.quick-add{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:var(--green);color:#F5EEDA;border:none;border-radius:999px;min-height:44px;font-weight:600;font-size:.88rem;letter-spacing:.03em;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .35s var(--ease-out);box-shadow:var(--shadow-sm)}
+@media(hover:hover){.card:hover .quick-add{opacity:1;transform:none}}
+.quick-add:active{transform:scale(.96)}
+@media(hover:none){.quick-add{display:none}}
+.card-body{padding:13px 13px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+@media(min-width:760px){.card-body{padding:18px 18px 20px;gap:6px}}
+.card-cat{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card h3{font-size:1.14rem;line-height:1.15}
+@media(min-width:760px){.card h3{font-size:1.42rem}}
+.stars{color:var(--accent);font-size:.78rem;letter-spacing:2px;line-height:1}
+.stars span{color:var(--muted);letter-spacing:0;font-size:.76rem;margin-left:4px}
+.card-desc{font-size:.85rem;color:var(--muted);margin:0;flex:1;font-weight:300;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:760px){.card-desc{font-size:.93rem;-webkit-line-clamp:3}}
+.price-row{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+@media(min-width:760px){.price-row{flex-direction:row;align-items:center;justify-content:space-between}}
+.price{font-size:1.02rem;font-weight:700;color:var(--green)}
+@media (prefers-color-scheme: dark){.price{color:#F4F0E0}}
+.price s{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+@media(min-width:760px){.price s{display:inline;margin-right:6px;font-size:.9rem}.price{font-size:1.1rem}}
+.add-btn{background:var(--green);color:#F5EEDA;border:none;border-radius:999px;padding:0 16px;min-height:44px;font-size:.88rem;font-weight:600;white-space:nowrap;width:100%;transition:transform .18s var(--ease-out),background .2s}
+.add-btn:active{transform:scale(.94)}
+.add-btn:hover{background:var(--green-2)}
+@media(min-width:760px){.add-btn{width:auto}}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface)}
+
+/* ============ LOOKBOOK ============ */
+.look-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+@media(min-width:860px){.look-grid{grid-template-columns:1.25fr 1fr 1fr;gap:18px}}
+.look{position:relative;border-radius:var(--radius);overflow:hidden;min-height:260px;background:var(--surface-2);box-shadow:var(--shadow-sm)}
+@media(min-width:860px){.look{min-height:380px}.look.tall{grid-row:span 1}}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.look:hover img{transform:scale(1.06)}
+.look .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px;background:linear-gradient(185deg,transparent,rgba(22,30,18,.72));color:#F7EFDA;transform:translateY(6px);transition:transform .4s var(--ease-out)}
+.look:hover .cap{transform:none}
+.look .cap b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;display:block;line-height:1.1}
+.look .cap span{font-size:.84rem;color:#DCD0AC}
+.look .cap button{margin-top:10px;background:#F5EEDA;color:var(--green);border:none;border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;font-size:.85rem}
+
+/* ============ GREEN BANNER ============ */
+.banner{background:linear-gradient(140deg,var(--green-2),var(--green) 55%,#142A1E);border-radius:24px;color:#EDE3C4;padding:28px 22px;display:grid;grid-template-columns:1fr;gap:22px;align-items:center;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.banner::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(245,238,218,.35);right:-110px;top:-130px;animation:spinSlow 40s linear infinite}
+@media(min-width:860px){.banner{grid-template-columns:1.05fr .95fr;gap:36px;padding:50px}}
+.banner h2{color:#F5EEDA;font-size:clamp(2rem,6.4vw,3rem);position:relative}
+.banner h2 em{font-style:italic;color:var(--cream-deep)}
+.banner p{color:#CFC39E;max-width:48ch;font-weight:300;position:relative}
+.banner .eyebrow{color:var(--cream-deep)}
+.banner .btn{background:#F5EEDA;color:var(--green);position:relative}
+.banner .btn:hover{background:#F5F0E4}
+.banner-img{border-radius:170px 170px 16px 16px;aspect-ratio:4/3.4;box-shadow:var(--shadow);border:6px solid rgba(245,238,218,.25);position:relative}
+@media(min-width:860px){.banner-img{aspect-ratio:4/4.2}}
+.banner-img img{width:100%;height:100%;object-fit:cover}
+
+/* ============ WHY / VALUES ============ */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:900px){.why{grid-template-columns:repeat(4,1fr);gap:18px}}
+.why-item{padding:22px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .3s var(--ease-out),box-shadow .3s}
+.why-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.why-ic{width:48px;height:48px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin-bottom:12px;transition:transform .4s var(--ease-spring)}
+.why-item:hover .why-ic{transform:scale(1.12) rotate(-6deg)}
+.why-ic svg{width:23px;height:23px;color:var(--green)}
+@media (prefers-color-scheme: dark){.why-ic svg{color:#DCE5CB}}
+.why-item h3{font-size:1.22rem;margin-bottom:5px}
+.why-item p{color:var(--muted);margin:0;font-size:.88rem;font-weight:300}
+
+/* ============ STATS BAND ============ */
+.stats-band{background:linear-gradient(140deg,var(--green-2),var(--green) 60%,#142A1E);border-top:1px solid var(--green);border-bottom:1px solid var(--green)}
+.stats-in{display:grid;grid-template-columns:1fr 1fr;padding:8px 0}
+@media(min-width:820px){.stats-in{grid-template-columns:repeat(4,1fr);padding:14px 0}}
+.stats-in div{text-align:center;padding:16px 8px}
+.stats-in strong{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,6vw,2.6rem);color:#F5EEDA;line-height:1}
+@media (prefers-color-scheme: dark){.stats-in strong{color:#F4F0E0}}
+.stats-in span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#D9D1B6;font-weight:600}
+
+/* ============ TESTIMONIALS ============ */
+.reviews{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+@media(min-width:860px){.reviews{grid-template-columns:repeat(3,1fr);gap:20px}}
+.review{padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);position:relative;transition:transform .3s var(--ease-out),box-shadow .3s}
+.review:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--shadow)}
+.review::before{content:"“";position:absolute;top:2px;right:18px;font-family:'Cormorant Garamond',serif;font-size:4.4rem;color:var(--sand);line-height:1}
+.review .stars{margin-bottom:10px}
+.review p{margin:0 0 16px;font-weight:300}
+.review b{color:var(--green);font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+@media (prefers-color-scheme: dark){.review b{color:#F4F0E0}}
+.review span{display:block;font-size:.82rem;color:var(--muted)}
+
+/* ============ FAQ ============ */
+.faq{max-width:760px;margin:26px auto 0}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:none;text-align:left;padding:6px 20px;min-height:58px;font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:600;color:var(--green)}
+@media (prefers-color-scheme: dark){.faq-q{color:#F4F0E0}}
+.faq-q .fx{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:1.05rem;color:var(--green);transition:transform .35s var(--ease-out)}
+.faq-item.open .faq-q .fx{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease-out)}
+.faq-a p{margin:0;padding:0 20px 18px;color:var(--muted);font-weight:300;font-size:.95rem}
+
+/* ============ COLLECTIONS ============ */
+.tiles{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(3,1fr);gap:22px}}
+.tile{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/4.4;background:var(--surface-2);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+@media(min-width:820px){.tile{aspect-ratio:4/5}}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.tile:hover img{transform:scale(1.06)}
+.tile-shade{position:absolute;inset:0;background:linear-gradient(185deg,transparent 38%,rgba(24,32,20,.74));z-index:1}
+.tile-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;color:#F7EFDA}
+.tile-body h3{color:#F7EFDA;font-size:1.7rem}
+.tile-body p{margin:6px 0 14px;font-size:.9rem;color:#E4D9BC;font-weight:300}
+.tile-body .btn{background:#F5EEDA;color:var(--green);min-height:46px}
+
+/* ============ STORY / TIMELINE ============ */
+.story-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;margin-top:10px}
+@media(min-width:880px){.story-grid{grid-template-columns:1fr 1fr;gap:46px}}
+.story-img{border-radius:190px 190px 22px 22px;aspect-ratio:4/3.4;box-shadow:var(--shadow);border:8px solid var(--surface)}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-copy p{color:var(--muted);font-weight:300}
+.story-copy p strong{color:var(--ink);font-weight:600}
+.timeline{max-width:680px;margin:30px auto 0;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--sand))}
+.tl-item{position:relative;padding:0 0 26px 12px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-item b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--green);display:block}
+@media (prefers-color-scheme: dark){.tl-item b{color:#F4F0E0}}
+.tl-item span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.tl-item p{color:var(--muted);margin:4px 0 0;font-weight:300}
+
+/* ============ STYLING STEPS ============ */
+.steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px;counter-reset:step}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+.step{padding:26px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);position:relative;overflow:hidden;transition:transform .3s var(--ease-out)}
+.step:hover{transform:translateY(-5px)}
+.step .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:3.4rem;color:var(--cream-deep);line-height:.8;display:block}
+.step h3{font-size:1.4rem;margin:12px 0 6px}
+.step p{color:var(--muted);margin:0;font-weight:300;font-size:.94rem}
+.step .tags{margin-top:12px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:820px){.contact-grid{grid-template-columns:1fr 1.2fr;gap:24px}}
+.contact-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+.contact-card h3{font-size:1.5rem;margin-bottom:10px}
+.contact-card p{color:var(--muted);margin:0 0 8px;font-size:.95rem;font-weight:300}
+.contact-card p strong{color:var(--ink);font-weight:600}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.86rem;font-weight:500;margin-bottom:6px;color:var(--muted)}
+.field input,.field textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(30,61,44,.14);outline:none}
+.field textarea{min-height:110px;white-space:pre-wrap}
+
+/* ============ NEWSLETTER + FOOTER ============ */
+.newsletter{text-align:center;max-width:580px;margin:0 auto;position:relative}
+.newsletter .eyebrow{justify-content:center}
+.newsletter .eyebrow::after{content:"";width:28px;height:1.5px;background:var(--accent)}
+.newsletter h2{font-size:clamp(2rem,6.4vw,2.6rem)}
+.newsletter p{color:var(--muted);font-weight:300}
+.news-form{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+@media(min-width:540px){.news-form{flex-direction:row}}
+.news-form input{flex:1;min-height:52px;border:1px solid var(--line);border-radius:999px;padding:0 20px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.news-form input:focus{border-color:var(--accent);outline:none}
+footer{background:var(--green);color:#CFC39E;margin-top:12px}
+@media (prefers-color-scheme: dark){footer{background:#0E1A12}}
+.footer-in{display:grid;grid-template-columns:1fr;gap:26px;padding:44px 0 30px}
+@media(min-width:820px){.footer-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.footer-logo{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.footer-logo .logo-mark{background:#EFE6CE}
+.footer-logo .logo-name{color:#F1E8CF}
+.footer-logo .logo-tag{color:#C4B995}
+footer h4{color:#F1E8CF;font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:0 0 12px;font-weight:600}
+footer a{display:block;padding:6px 0;color:#CFC39E;font-size:.94rem;min-height:36px;cursor:pointer;transition:color .2s,transform .2s}
+footer a:hover{color:#F5EEDA;transform:translateX(4px)}
+footer p{font-size:.94rem;max-width:32ch;margin:0;font-weight:300}
+.footer-bottom{border-top:1px solid rgba(241,232,207,.16);padding:18px 0 calc(18px + 76px);text-align:center;font-size:.84rem;color:#C4B995}
+@media(min-width:900px){.footer-bottom{padding-bottom:18px}}
+
+/* Mobile tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb, var(--surface) 95%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.tabbar{display:none}}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;color:var(--muted);font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;min-height:52px;border-radius:12px;position:relative;cursor:pointer;transition:color .2s,background .2s}
+.tabbar svg{width:21px;height:21px;transition:transform .3s var(--ease-spring)}
+.tabbar a.on,.tabbar button.on{color:var(--green)}
+@media (prefers-color-scheme: dark){.tabbar a.on,.tabbar button.on{color:#F4F0E0}}
+.tabbar a.on svg{transform:translateY(-2px) scale(1.12)}
+.tabbar a:active,.tabbar button:active{background:var(--surface-2)}
+.tabbar .cart-count{top:2px;right:calc(50% - 24px)}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(18,32,24,.52);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,100vw);background:var(--bg);z-index:70;display:none;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.18)}
+.drawer.open{display:flex;animation:drawerIn .34s var(--ease-out)}
+@keyframes drawerIn{from{transform:translateX(72px);opacity:.35}to{transform:none;opacity:1}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.6rem}
+.close-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1rem;color:var(--ink);transition:transform .3s var(--ease-out)}
+.close-btn:hover{transform:rotate(90deg)}
+.cart-items{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;animation:riseIn .4s var(--ease-out) both}
+.cart-item .thumb{display:block;width:64px;height:64px;border-radius:12px;flex:none}
+.cart-item .thumb img{width:100%;height:100%;object-fit:cover}
+.cart-item h4{margin:0;font-size:.96rem;font-weight:600;font-family:'Jost',sans-serif;color:var(--ink)}
+.cart-item p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.remove{background:none;border:none;color:var(--green);font-size:.84rem;padding:6px 0;min-height:36px;font-weight:500}
+/* Cart "Remove" follows the contrast rule: on the dark drawer it takes the
+   same light cream-white as the cart item name and price — never dark-on-dark */
+@media (prefers-color-scheme: dark){.remove{color:#F4F0E0}}
+.drawer-foot{border-top:1px solid var(--line);padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.total-row{display:flex;justify-content:space-between;font-weight:700;color:var(--green);font-size:1.08rem;margin-bottom:6px}
+@media (prefers-color-scheme: dark){.total-row{color:#F4F0E0}}
+.ship-note{font-size:.86rem;color:var(--muted);margin:0 0 14px}
+.drawer-foot .btn{width:100%}
+.cart-empty{text-align:center;color:var(--muted);padding:40px 10px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-box{background:var(--bg);border-radius:20px;max-width:520px;width:100%;max-height:90dvh;overflow:auto;padding:28px;position:relative;box-shadow:var(--shadow);animation:pageIn .4s var(--ease-out)}
+.modal-box h3{font-size:1.8rem;margin-bottom:8px}
+.modal-box textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--green);color:#F5EEDA;padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:500;opacity:0;pointer-events:none;transition:.25s var(--ease-out);z-index:300;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+@media(min-width:900px){.toast{bottom:96px}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ GATE ORNAMENT (page after the gate) ============ */
+.ornament{width:88px;height:88px;margin:0 auto 12px;animation:spinSlow 48s linear infinite}
+.ornament svg{width:100%;height:100%;display:block}
+@media(min-width:920px){.ornament{width:104px;height:104px}}
+
+/* ============ THE SHOWROOM STAGE — game-shop style product stage ============
+   Two colours only: cream-white page, dark-green stage platform and trim,
+   green text on cream, cream text on green. One piece stands on the stage;
+   swipe right-to-left and the next piece slides in, game-shop style. */
+.stage-sec{background:radial-gradient(760px 420px at 50% 0%,#FFFEF9,var(--bg) 74%)}
+.swipe-hint{display:flex;justify-content:center;margin-top:18px}
+.sw-pill{display:inline-flex;align-items:center;gap:12px;background:var(--green);color:#F5EEDA;border:2px solid #F5EEDA;border-radius:999px;padding:9px 20px 9px 16px;min-height:46px;box-shadow:0 0 0 2px rgba(245,238,218,.3),0 0 16px 3px rgba(255,255,255,.5),var(--shadow-sm)}
+.sw-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.05rem;letter-spacing:.03em;white-space:nowrap}
+.sw-anim{position:relative;width:58px;height:22px;flex:none}
+.sw-line{position:absolute;left:15px;right:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(245,238,218,.35)}
+.sw-dot{position:absolute;top:50%;right:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#F5EEDA;box-shadow:0 0 0 3px rgba(245,238,218,.25);animation:swipeMove 2.2s cubic-bezier(.45,.02,.35,1) infinite;will-change:transform,opacity}
+.sw-chev{position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-5px;border-left:2.5px solid #F5EEDA;border-bottom:2.5px solid #F5EEDA;transform:rotate(45deg);opacity:0;animation:swipeChev 2.2s ease-in-out infinite}
+@keyframes swipeMove{0%{transform:translateX(0);opacity:0}14%{opacity:1}52%{transform:translateX(-37px);opacity:1}70%{transform:translateX(-43px);opacity:0}100%{transform:translateX(0);opacity:0}}
+@keyframes swipeChev{0%,36%{opacity:0}56%,74%{opacity:1}90%,100%{opacity:0}}
+.stage{position:relative;margin-top:10px;border-radius:26px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(130% 95% at 50% -10%,#FFFEF9 0%,var(--bg-soft) 58%,var(--bg-deep) 100%);box-shadow:var(--shadow)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,rgba(30,61,44,0),rgba(30,61,44,.16));pointer-events:none;z-index:0}
+.stage-viewport{overflow:hidden;cursor:grab;touch-action:pan-y;position:relative;z-index:1;outline:none}
+.stage-viewport:active{cursor:grabbing}
+.stage-track{display:flex;will-change:transform}
+.stage-track.anim{transition:transform .62s cubic-bezier(.22,1,.36,1)}
+.stage-slide{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 18px 32px;user-select:none;-webkit-user-select:none}
+.stage-img{position:relative;width:min(290px,70vw);aspect-ratio:4/4.25;padding:0;border:7px solid var(--surface);border-radius:150px 150px 18px 18px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow);cursor:pointer;z-index:1}
+.stage-img img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.stage-podium{width:min(320px,80%);height:28px;margin-top:-12px;border-radius:50%;background:radial-gradient(closest-side,#2A5340,#1E3D2C 78%);border:2px solid rgba(245,238,218,.5);box-shadow:0 10px 18px rgba(30,61,44,.25);flex:none}
+.stage-name{font-size:clamp(1.5rem,6vw,2rem);margin-top:20px}
+.stage-stars{color:var(--accent);font-size:.85rem;letter-spacing:2px;margin-top:5px}
+.stage-stars span{color:var(--muted);letter-spacing:0;font-size:.8rem}
+.stage-price{margin-top:6px;font-size:1.12rem;font-weight:700;color:var(--green)}
+@media (prefers-color-scheme: dark){.stage-price{color:#F4F0E0}}
+.stage-price s{color:var(--muted);font-weight:400;font-size:.88rem;margin-right:8px}
+.stage-arrow{position:absolute;top:32%;z-index:5;width:48px;height:48px;min-height:48px;border-radius:50%;background:var(--green);color:#F5EEDA;border:2px solid #F5EEDA;display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .18s var(--ease-out),opacity .25s;cursor:pointer}
+.stage-arrow svg{width:20px;height:20px}
+.stage-arrow.prev{left:10px}
+.stage-arrow.next{right:10px}
+.stage-arrow:active{transform:scale(.92)}
+.stage-arrow.off{opacity:.25;pointer-events:none}
+@media(min-width:760px){.stage-arrow.prev{left:18px}.stage-arrow.next{right:18px}}
+.stage.single .stage-arrow{display:none}
+.stage-meta{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;min-height:24px}
+.stage-count{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stage-dots{display:flex;gap:7px}
+.stage-dots i{width:8px;height:8px;border-radius:50%;background:var(--cream-deep);transition:background .3s,transform .3s}
+.stage-dots i.on{background:var(--green);transform:scale(1.4)}
+.stage-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.stage-note{text-align:center;color:var(--muted);font-size:.88rem;margin:14px 0 0;font-weight:300}
+
+/* ============ PRODUCT PAGE ============ */
+.pd-back{margin-bottom:18px}
+.pd-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+@media(min-width:860px){.pd-grid{grid-template-columns:1fr 1fr;gap:46px}}
+.pd-img{border-radius:170px 170px 20px 20px;aspect-ratio:4/4.2;box-shadow:var(--shadow);border:8px solid var(--surface)}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-info h1{font-size:clamp(2.1rem,7vw,3.2rem);margin:6px 0 10px}
+.pd-desc{color:var(--muted);font-weight:300;max-width:44ch}
+.pd-price{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+.pd-price #pdPrice{font-size:1.7rem;font-weight:700;color:var(--green)}
+.pd-price s{color:var(--muted);font-size:1.05rem}
+.pd-off{background:var(--cream-deep);color:var(--green);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px}
+.pd-actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pd-qty{margin-top:0}
+.pd-qty button{width:44px;height:44px;min-height:44px;font-size:1.05rem}
+.pd-qty span{font-weight:700;min-width:26px;text-align:center}
+.pd-meta{list-style:none;margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.pd-meta li{display:flex;align-items:center;gap:7px}
+.pd-meta li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.pd-more-h{font-size:clamp(1.7rem,5.4vw,2.3rem);margin:46px 0 16px}
+.pd-more-h em{font-style:italic;color:var(--accent)}
+
+/* ============ SECTION TILES (page two) ============ */
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+@media(min-width:900px){.sec-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.sec-tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.08;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease-out),box-shadow .35s}
+@media(min-width:900px){.sec-tile{aspect-ratio:4/3.6}}
+.sec-tile:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.sec-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.sec-tile:hover img{transform:scale(1.09)}
+.sec-tile .shade{position:absolute;inset:0;background:linear-gradient(185deg,transparent 38%,rgba(22,30,18,.7));z-index:1}
+.sec-tile .sec-num{position:absolute;top:12px;left:12px;z-index:2;background:rgba(245,240,228,.95);color:var(--green);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:6px 11px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.sec-tile .lbl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px;color:#F7EFDA}
+.sec-tile .lbl span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#DCD0AC;font-weight:600}
+.sec-tile .lbl b{font-family:'Cormorant Garamond',serif;font-size:1.42rem;display:block;line-height:1.08;margin-top:2px}
+.sec-tile .lbl em{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:.98rem;color:#E7DFC6;display:block}
+.sec-tile .go{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(245,240,228,.94);color:var(--green);display:grid;place-items:center;transition:transform .35s var(--ease-spring)}
+.sec-tile:hover .go{transform:rotate(45deg)}
+.sec-tile .go svg{width:16px;height:16px}
+.sec-tile.pop{animation:secPop .38s var(--ease-spring)}
+@keyframes secPop{40%{transform:scale(1.07) translateY(-8px);box-shadow:0 34px 64px rgba(30,61,44,.32)}100%{transform:scale(1.02) translateY(-3px)}}
+
+/* ============ SECTION STRIPS (home) ============ */
+.strips{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.sec-strip{display:flex;align-items:center;gap:15px;width:93%;padding:11px 20px 11px 11px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.sec-strip.from-left{align-self:flex-start;border-radius:22px 999px 999px 22px}
+.sec-strip.from-right{align-self:flex-end;flex-direction:row-reverse;text-align:right;border-radius:999px 22px 22px 999px;padding:11px 11px 11px 20px}
+@media(hover:hover){.sec-strip:hover{transform:translateY(-4px);box-shadow:var(--shadow)}}
+.sec-strip:active{transform:scale(.985)}
+.strip-img{display:block;width:74px;height:74px;flex:none;border-radius:50%;overflow:hidden;border:3px solid var(--surface-2)}
+.strip-img img{width:100%;height:100%;object-fit:cover}
+.strip-txt{flex:1;min-width:0}
+.strip-txt b{font-family:'Cormorant Garamond',serif;font-size:clamp(1.35rem,5.4vw,1.8rem);color:var(--green);display:block;line-height:1.05}
+@media (prefers-color-scheme: dark){.strip-txt b{color:#F4F0E0}}
+.strip-txt span{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.strip-go{width:42px;height:42px;flex:none;border-radius:50%;background:var(--green);color:#F5EEDA;display:grid;place-items:center}
+.strip-go svg{width:18px;height:18px}
+@media(max-width:560px){.sec-strip{width:97%;gap:11px}.strip-img{width:60px;height:60px}.strip-go{width:36px;height:36px}}
+
+/* ============ CHATBOT ============ */
+.chat-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:9px;background:var(--green);color:#F5EEDA;border:none;border-radius:999px;padding:0 20px 0 15px;min-height:54px;font-weight:600;font-size:.92rem;letter-spacing:.02em;box-shadow:var(--shadow);animation:chatPulse 3s ease-in-out infinite;transition:transform .25s var(--ease-spring)}
+.chat-fab:hover{transform:translateY(-3px) scale(1.03)}
+.chat-fab:active{transform:scale(.95)}
+.chat-fab svg{width:23px;height:23px}
+.chat-fab .ping{position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2.5px solid var(--bg);animation:pingA 2s ease-out infinite}
+@keyframes pingA{0%{box-shadow:0 0 0 0 rgba(30,61,44,.45)}70%{box-shadow:0 0 0 9px rgba(30,61,44,0)}100%{box-shadow:0 0 0 0 rgba(30,61,44,0)}}
+@keyframes chatPulse{0%,100%{box-shadow:0 0 0 0 rgba(30,61,44,.25),var(--shadow)}50%{box-shadow:0 0 0 10px rgba(30,61,44,0),var(--shadow)}}
+@media(min-width:900px){.chat-fab{right:26px;bottom:26px;min-height:58px;padding:0 24px 0 18px}}
+.chat-panel{position:fixed;right:12px;left:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:95;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:none;flex-direction:column;height:min(560px,72dvh);overflow:hidden}
+@media(min-width:640px){.chat-panel{left:auto;width:392px;right:26px;bottom:100px}}
+@media(min-width:900px){.chat-panel{bottom:100px}}
+.chat-panel.open{display:flex;animation:chatIn .38s var(--ease-spring) both}
+@keyframes chatIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.chat-head{background:linear-gradient(130deg,var(--green-2),var(--green));color:#F5EEDA;padding:15px 18px;display:flex;align-items:center;gap:12px}
+.chat-avatar{width:42px;height:42px;border-radius:50%;background:#EFE6CE;display:grid;place-items:center;flex:none}
+.chat-avatar svg{width:24px;height:24px}
+.chat-head b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;display:block;line-height:1.1}
+.chat-head span{font-size:.76rem;color:#CFC39E;display:flex;align-items:center;gap:6px}
+.chat-head span::before{content:"";width:8px;height:8px;border-radius:50%;background:#9DBE8C;animation:floaty 2.4s ease-in-out infinite}
+.chat-close{margin-left:auto;background:rgba(245,238,218,.14);border:none;color:#F5EEDA;width:40px;height:40px;min-height:40px;border-radius:50%;font-size:.95rem}
+.chat-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;animation:msgIn .35s var(--ease-out) both;font-weight:300}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;box-shadow:var(--shadow-sm)}
+.msg.user{background:var(--green);color:#F5EEDA;border-bottom-right-radius:5px;align-self:flex-end;font-weight:400}
+.msg b{font-weight:600}
+.msg .mini{display:flex;gap:10px;align-items:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:9px}
+.msg .mini img{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:none;filter:sepia(.16) saturate(.58) contrast(1.03) brightness(1.07) hue-rotate(10deg)}
+.msg .mini .mi{flex:1;min-width:0}
+.msg .mini .mi b{display:block;font-size:.84rem;font-family:'Jost',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .mini .mi span{font-size:.8rem;color:var(--accent);font-weight:600}
+.msg .mini button{background:var(--green);color:#F5EEDA;border:none;border-radius:999px;padding:0 13px;min-height:36px;font-size:.8rem;font-weight:600;flex:none}
+.msg .link-btn{display:inline-block;margin-top:9px;background:var(--green-soft);color:var(--green);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.84rem;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme: dark){.msg .link-btn{color:#E7EDD6}}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:tyBounce 1.1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tyBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 2px;background:var(--bg)}
+.chat-chips button{background:var(--surface);border:1px solid var(--line);color:var(--green);border-radius:999px;padding:0 13px;min-height:36px;font-size:.8rem;font-weight:500;transition:background .2s,transform .18s}
+@media (prefers-color-scheme: dark){.chat-chips button{color:#F4F0E0}}
+.chat-chips button:active{transform:scale(.93)}
+.chat-chips button:hover{background:var(--green-soft)}
+.chat-form{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 17px;background:var(--bg);color:var(--ink);min-width:0}
+.chat-form input:focus{border-color:var(--accent);outline:none}
+.chat-send{width:48px;height:48px;min-height:48px;border-radius:50%;border:none;background:var(--green);color:#F5EEDA;display:grid;place-items:center;flex:none;transition:transform .2s var(--ease-spring)}
+.chat-send:active{transform:scale(.9)}
+.chat-send svg{width:20px;height:20px}
+
+.assist-strip{margin-top:26px;background:var(--bg-soft);border:1px dashed var(--accent);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(min-width:700px){.assist-strip{flex-direction:row;align-items:center;justify-content:space-between}}
+.assist-strip h3{font-size:1.35rem}
+.assist-strip p{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-weight:300}
+
+/* ============ PRODUCT PAGE — beige ground, dark-green decor pattern ============ */
+#page-product{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231E3D2C' stroke-opacity='0.13' stroke-width='2'%3E%3Cpath d='M18 108V58a30 30 0 0 1 60 0v50'/%3E%3Ccircle cx='96' cy='26' r='11'/%3E%3Cpath d='M92 96c8-2 12-8 13-16-8 2-12 8-13 16Z'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%231E3D2C' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){#page-product{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F4F0E0' stroke-opacity='0.10' stroke-width='2'%3E%3Cpath d='M18 108V58a30 30 0 0 1 60 0v50'/%3E%3Ccircle cx='96' cy='26' r='11'/%3E%3Cpath d='M92 96c8-2 12-8 13-16-8 2-12 8-13 16Z'/%3E%3Ccircle cx='24' cy='22' r='3' fill='%23F4F0E0' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}}
+.pd-img{position:relative}
+.pd-badge{position:absolute;top:14px;z-index:3;padding:8px 15px;border-radius:999px;font-weight:700;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase;box-shadow:var(--shadow-sm)}
+.pd-badge.sale{left:14px;background:var(--green);color:#F5EEDA}
+.pd-badge.off{right:14px;background:#F5F0E4;color:var(--green);border:1.5px solid var(--green)}
+.pd-timer{margin-top:16px;background:var(--green);color:#F5EEDA;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow-sm)}
+.pd-timer .t-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pd-timer .t-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#DCD2B6;font-weight:700}
+.pd-timer .t-after{font-size:.86rem;color:#EDE3C4;font-weight:300}
+.pd-timer .t-after b{color:#FFFEFA;font-weight:700}
+.pd-timer .t-clock{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums;line-height:1;color:#FFFEFA}
+.pd-colours{margin-top:18px}
+.pd-colours .c-label{font-weight:500;color:var(--muted)}
+.pd-colours .c-label b{color:var(--green)}
+@media (prefers-color-scheme: dark){.pd-colours .c-label b{color:#F4F0E0}}
+.swatches{display:flex;gap:10px;margin-top:9px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid var(--green);padding:3px;background:var(--surface);cursor:pointer;transition:transform .18s var(--ease-out),box-shadow .18s}
+.swatch i{display:block;width:100%;height:100%;border-radius:50%}
+.swatch:active{transform:scale(.92)}
+.swatch.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--green)}
+.pd-colours .c-note{display:block;margin-top:10px;font-size:.86rem;color:var(--muted);font-weight:400}
+.pd-details{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
+@media(min-width:860px){.pd-details{grid-template-columns:1fr 1fr;gap:22px}}
+.pd-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.pd-card h3{font-size:1.45rem;margin-bottom:10px}
+.pd-card .pd-note{color:var(--muted);font-weight:300;font-size:.92rem;margin:12px 0 0}
+.spec-list{margin:0}
+.spec-list div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.spec-list div:last-child{border-bottom:none}
+.spec-list dt{color:var(--muted);font-weight:500}
+.spec-list dd{margin:0;font-weight:600;color:var(--green);text-align:right}
+@media (prefers-color-scheme: dark){.spec-list dd{color:#F4F0E0}}
+
+/* ============ V7 REVIEW FIXES ============ */
+/* Entrance — one small written line under the gate */
+.ent-open-line{background:none;border:none;color:var(--green);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.32rem;letter-spacing:.05em;padding:8px 16px;min-height:44px;position:relative;cursor:pointer}
+.ent-open-line::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:1.5px;background:var(--accent);transform-origin:50% 50%;animation:linePulse 2.4s ease-in-out infinite}
+@keyframes linePulse{0%,100%{transform:scaleX(.5);opacity:.35}50%{transform:scaleX(1);opacity:.75}}
+.ent-open-line:active{transform:scale(.96)}
+
+/* Header strip — beige with green text (both colour modes) */
+header{background:rgba(250,245,231,.96)}
+header .logo-name{color:#1E3D2C}
+header .logo-name em{color:#2A5340}
+header .logo-tag{color:#68766A}
+header .icon-btn{background:#F5F0E4;border-color:#E3D9C0;color:#1E3D2C}
+header .icon-btn:hover{background:#EAE2CF;border-color:#2A5340}
+header .nav-row a{color:#68766A}
+header .nav-row a:hover,header .nav-row a.on{color:#1E3D2C}
+
+/* Section strips — alternating cream-white / green so they always contrast
+   the backdrop. The pale strips are a soft CREAM-WHITE: low-saturation warm
+   cream that reads cream on a phone — no yellow cast, and not stark white
+   either. Dark-green text stays readable on top. */
+.sec-strip{background:linear-gradient(135deg,#FCFAF3 0%,#F7F2E6 55%,#F0E9D8 100%);border-color:#E1D8C2}
+.sec-strip .strip-txt b{color:#1E3D2C}
+.sec-strip .strip-txt span{color:#5C6C5E}
+.sec-strip .strip-img{border-color:#FCFAF3}
+.sec-strip.alt{background:#1E3D2C;border-color:#1E3D2C}
+.sec-strip.alt .strip-txt b{color:#F7EFDA}
+.sec-strip.alt .strip-txt span{color:#DCD2B6}
+.sec-strip.alt .strip-go{background:#F5EEDA;color:#1E3D2C}
+.sec-strip.alt .strip-img{border-color:rgba(245,238,218,.45)}
+
+/* Product page — maximum beige ground, green-only design (price pill styled separately below) */
+#page-product{background-color:#FBF6EA}
+#page-product h1,#page-product h2,#page-product h3{color:#1E3D2C}
+#page-product .pd-desc{color:#5F6F60}
+#page-product .pd-img{border-color:#F5F0E4}
+#page-product .btn-ghost{color:#1E332A;border-color:#DCD2B6}
+#page-product .card-cat,#page-product .stars{color:#2A5340}
+/* (price pill styling lives in the dedicated .price-pill block near the end of this stylesheet) */
+#page-product .spec-list dd{color:#1E3D2C}
+#page-product .pd-colours .c-label b{color:#1E3D2C}
+#page-product .pd-card{background:#F5F0E4;border-color:#E3D9C0}
+#page-product .swatch{background:#F5F0E4}
+#page-product .card{background:#F5F0E4;border-color:#E3D9C0}
+#page-product .card h3{color:#1E3D2C}
+#page-product .card-desc{color:#68766A}
+#page-product .price{color:#1E3D2C}
+
+/* Chatbot button — thin glowing beige stroke + white glow; floats and drags anywhere */
+.chat-fab{border:2px solid #F5EEDA;touch-action:none;cursor:grab;animation:chatGlow 3s ease-in-out infinite}
+@keyframes chatGlow{0%,100%{box-shadow:0 0 0 2px rgba(245,238,218,.35),0 0 18px 4px rgba(255,255,255,.75),0 0 44px 12px rgba(255,255,255,.35),0 18px 42px rgba(30,61,44,.14)}50%{box-shadow:0 0 0 2px rgba(245,238,218,.55),0 0 28px 9px rgba(255,255,255,.95),0 0 68px 22px rgba(255,255,255,.55),0 18px 42px rgba(30,61,44,.14)}}
+.chat-fab.dragging{animation:none;transition:none;cursor:grabbing;box-shadow:0 0 0 2px rgba(245,238,218,.6),0 0 34px 12px rgba(255,255,255,1),0 0 80px 26px rgba(255,255,255,.6),0 18px 42px rgba(30,61,44,.2)}
+.chat-panel.dragging{animation:none}
+.chat-head{cursor:grab;touch-action:none}
+.chat-panel.dragging .chat-head{cursor:grabbing}
+
+
+/* ============ PRODUCT PAGE — GREEN AGAIN (user correction) ============ */
+/* Green-dominant ground with the home-decor design drawn in cream beige.
+   Only the product page changes; every other page keeps the beige ground. */
+#page-product{background-color:#1E3D2C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23EFE6CE' stroke-opacity='0.16' stroke-width='2'%3E%3Cpath d='M22 132V70a36 36 0 0 1 72 0v62'/%3E%3Ccircle cx='122' cy='34' r='13'/%3E%3Cpath d='M112 118c10-2 15-10 16-20-10 2-15 10-16 20Z'/%3E%3Cpath d='M120 128v-18'/%3E%3Ccircle cx='30' cy='28' r='3.4' fill='%23EFE6CE' stroke='none'/%3E%3Ccircle cx='128' cy='82' r='2.6' fill='%23EFE6CE' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(155deg,#2A5340 0%,#1E3D2C 46%,#132A1D 100%);background-size:150px 150px,cover}
+#page-product h1,#page-product h2{color:#F5EEDA}
+#page-product h3{color:#F5EEDA}
+#page-product .pd-card h3,#page-product .card h3{color:#1E3D2C}
+#page-product .pd-desc{color:#DCD2B6}
+#page-product .card-cat,#page-product .stars{color:#DCD2B6}
+#page-product .stars span{color:#C9BC97}
+#page-product .pd-price s{color:#C9BC97}
+#page-product .btn-ghost{color:#F5EEDA;border-color:rgba(220,210,182,.55)}
+#page-product .btn-ghost:hover{border-color:#F5EEDA}
+#page-product .pd-colours .c-label{color:#DCD2B6}
+#page-product .pd-colours .c-label b{color:#F5EEDA}
+#page-product .pd-colours .c-note{color:#C9BC97}
+#page-product .pd-meta{color:#DCD2B6;border-top-color:rgba(220,210,182,.3)}
+#page-product .pd-meta li::before{background:#DCD2B6}
+#page-product .pd-actions .btn-primary{border:1.5px solid rgba(245,238,218,.7)}
+#page-product .pd-timer{background:#F5EEDA;color:#1E3D2C}
+#page-product .pd-timer .t-label{color:#2A5340}
+#page-product .pd-timer .t-after{color:#5F6F60}
+#page-product .pd-timer .t-after b{color:#1E3D2C}
+#page-product .pd-timer .t-clock{color:#1E3D2C}
+
+/* ============ PRICE PILL — product page main price ============
+   SAME-TO-SAME as the Ask Verde chatbot button: premium dark-green body,
+   a thin cream lining, and a WHITE glow pooled behind and around it
+   (the chatbot white-glow effect). The price text inside is WHITE.
+   This is the single, final #pdPrice rule. */
+#page-product .pd-price #pdPrice,
+#page-product .pd-price .price-pill{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:10px 28px;border-radius:999px;
+  background:#1E3D2C;
+  color:#FFFFFF;
+  font-size:1.45rem;font-weight:700;line-height:1.2;letter-spacing:.01em;white-space:nowrap;
+  border:2px solid #F5EEDA;
+  box-shadow:
+    0 0 0 2px rgba(245,238,218,.35),
+    0 0 18px 4px rgba(255,255,255,.75),
+    0 0 44px 12px rgba(255,255,255,.35),
+    0 18px 42px rgba(30,61,44,.14);
+  animation:priceGlow 3s ease-in-out infinite;
+}
+@keyframes priceGlow{
+  0%,100%{box-shadow:0 0 0 2px rgba(245,238,218,.35),0 0 18px 4px rgba(255,255,255,.75),0 0 44px 12px rgba(255,255,255,.35),0 18px 42px rgba(30,61,44,.14)}
+  50%{box-shadow:0 0 0 2px rgba(245,238,218,.55),0 0 28px 9px rgba(255,255,255,.95),0 0 68px 22px rgba(255,255,255,.55),0 18px 42px rgba(30,61,44,.14)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .rv{opacity:1;transform:none;filter:none}
+  #app{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+<div id="app" aria-hidden="true">
+<div class="announce">Free delivery across Pakistan on orders over Rs. 5,000 &nbsp;·&nbsp; Cash on Delivery available</div>
+
+<header>
+  <div class="wrap">
+    <div class="header-in">
+      <a class="logo" data-nav="home" aria-label="Verde Living — home" style="cursor:pointer">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 40c0-9 1-16 6-24-8 1-14 4-18 10 6-1 9 1 12 5 3-4 6-6 12-5-4-6-10-9-18-10 5 8 6 15 6 24Z" fill="#EFE7D0"/><path d="M24 42V26" stroke="#EFE7D0" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-name">Verde <em>Living</em></span>
+          <span class="logo-tag">Home Accessories</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="chatBtnTop" aria-label="Chat with the Verde assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+          <span class="cart-count" data-count>0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-row" aria-label="Main">
+      <a data-nav="home">Home</a>
+      <a data-nav="shop">Shop</a>
+      <a data-nav="collections">Collections</a>
+      <a data-nav="story">Our Story</a>
+      <a data-nav="styling">Styling</a>
+      <a data-nav="reviews">Reviews</a>
+      <a data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page active" id="page-home" data-page="home">
+  <section class="hero welcome-hero">
+    <div class="strap strap-1" aria-hidden="true"></div>
+    <div class="strap strap-2" aria-hidden="true"></div>
+    <div class="strap strap-3" aria-hidden="true"></div>
+    <div class="decor decor-arch" aria-hidden="true"></div>
+    <div class="decor decor-ring" aria-hidden="true"></div>
+    <div class="decor decor-arch2" aria-hidden="true"></div>
+    <div class="decor decor-ring2" aria-hidden="true"></div>
+    <div class="wrap welcome-inner">
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="56" stroke="#1E3D2C" stroke-width="2"/><circle cx="60" cy="60" r="49" stroke="#DCD2B6" stroke-width="5"/><circle cx="60" cy="60" r="41" stroke="#2A5340" stroke-width="1.4" stroke-dasharray="3 6"/><g transform="translate(36 36)"><path d="M24 40c0-9 1-16 6-24-8 1-14 4-18 10 6-1 9 1 12 5 3-4 6-6 12-5-4-6-10-9-18-10 5 8 6 15 6 24Z" fill="#1E3D2C"/><path d="M24 42V26" stroke="#1E3D2C" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="60" cy="4" r="3.4" fill="#1E3D2C"/><circle cx="60" cy="116" r="3.4" fill="#1E3D2C"/><circle cx="4" cy="60" r="3.4" fill="#1E3D2C"/><circle cx="116" cy="60" r="3.4" fill="#1E3D2C"/></svg>
+      </div>
+      <h1 class="welcome-name">Verde <em>Living</em></h1>
+      <p class="welcome-tag">Home Accessories</p>
+      <div class="w-line" aria-hidden="true"></div>
+      <p class="welcome-line1">Calm pieces for a warmer home.</p>
+      <div class="w-thin" aria-hidden="true"></div>
+      <p class="welcome-line2">Beige first. Deep green. Nothing extra.</p>
+      <div class="welcome-ctas">
+        <a class="btn btn-primary" href="#homeSections">Browse the Sections</a>
+        <button class="btn btn-ghost" data-nav="shop">Shop All Pieces</button>
+      </div>
+      <p class="welcome-note">Cash on Delivery &middot; Free delivery over Rs. 5,000</p>
+    </div>
+  </section>
+
+  <section class="section" id="homeSections" style="padding-top:26px">
+    <div class="wrap">
+      <div class="section-head rv rv-up">
+        <div>
+          <h2>Shop by <em>section</em></h2>
+          <p>Long strips, sliding in from both sides of the screen. Tap one — it takes you straight to its page.</p>
+        </div>
+      </div>
+      <div class="strips">
+        <article class="sec-strip from-left rv rv-left" data-section="bath" role="button" tabindex="0" aria-label="Open the Washroom appliances section"><span class="strip-img grade"><img src="assets/candle.webp" alt="Washroom appliances — hand-poured soy candles by the sink" loading="lazy" /></span><span class="strip-txt"><b>Washroom appliances</b><span>Slow evenings, soft light · 1 piece</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></article>
+        <article class="sec-strip from-right alt rv rv-right" data-section="kitchen" role="button" tabindex="0" aria-label="Open the Kitchen stuff section"><span class="strip-img grade"><img src="assets/kitchen.webp" alt="Kitchen stuff — wooden utensil holder on a tidy counter" loading="lazy" /></span><span class="strip-txt"><b>Kitchen stuff</b><span>Counters, kept calm · 1 piece</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg></span></article>
+        <article class="sec-strip from-left rv rv-left" data-section="living" role="button" tabindex="0" aria-label="Open the Dining section"><span class="strip-img grade"><img src="assets/planter.jpg" alt="Dining — matte beige planters as a table centrepiece" loading="lazy" /></span><span class="strip-txt"><b>Dining</b><span>Gather round, beautifully · 2 pieces</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></article>
+        <article class="sec-strip from-right alt rv rv-right" data-section="living" role="button" tabindex="0" aria-label="Open the Sofas section"><span class="strip-img grade"><img src="assets/throw.jpg" alt="Sofas — chunky knit throw draped over a sofa" loading="lazy" /></span><span class="strip-txt"><b>Sofas</b><span>The soft seats of the house · 2 pieces</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg></span></article>
+        <article class="sec-strip from-left rv rv-left" data-section="decor" role="button" tabindex="0" aria-label="Open the Decor &amp; Shelves section"><span class="strip-img grade"><img src="assets/vase.jpg" alt="Decor and Shelves — matte donut ceramic vases" loading="lazy" /></span><span class="strip-txt"><b>Decor &amp; Shelves</b><span>Pieces that finish a shelf · 2 pieces</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></article>
+        <article class="sec-strip from-right alt rv rv-right" data-section="lighting" role="button" tabindex="0" aria-label="Open the Lighting section"><span class="strip-img grade"><img src="assets/lamp.jpg" alt="Lighting — deep-green table lamp with a cream shade" loading="lazy" /></span><span class="strip-txt"><b>Lighting</b><span>Warm light, in layers · 1 piece</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg></span></article>
+        <article class="sec-strip from-left rv rv-left" data-section="walls" role="button" tabindex="0" aria-label="Open the Walls &amp; Mirrors section"><span class="strip-img grade"><img src="assets/wallart.webp" alt="Walls and Mirrors — abstract canvas wall art" loading="lazy" /></span><span class="strip-txt"><b>Walls &amp; Mirrors</b><span>Bare walls, no more · 2 pieces</span></span><span class="strip-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></article>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="section" style="padding-top:6px">
+    <div class="wrap">
+      <div class="section-head rv rv-up">
+        <div>
+          <h2>What homes are <em>saying</em></h2>
+          <p>Unedited words from customers across Pakistan — what arrived, and how it looks at home.</p>
+        </div>
+        <button class="btn btn-ghost" data-nav="reviews">All reviews</button>
+      </div>
+      <div class="reviews" id="homeReviews"></div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="page" id="page-shop" data-page="shop">
+  <div class="page-head">
+    <p class="eyebrow">The Catalogue</p>
+    <h1>Shop <em>accessories</em></h1>
+    <p>Everyday pieces that make a room feel finished — without the clutter. Search, filter, sort, and add to cart.</p>
+  </div>
+  <section class="section" style="padding-top:26px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>All pieces</h2>
+          <p>Nine pieces, one palette — beige first, green where it counts.</p>
+        </div>
+        <label class="search"><input id="searchInput" type="search" placeholder="Search vases, lamps, candles…" aria-label="Search products" /></label>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <label class="sort-wrap">Sort
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+            <option value="discount">Biggest discount</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="grid" id="productGrid"></div>
+      <div class="assist-strip rv rv-up">
+        <div>
+          <h3>Not sure which piece fits your room?</h3>
+          <p>Ask Verde — our assistant knows every price, offer and delivery detail.</p>
+        </div>
+        <button class="btn btn-primary" data-open-chat>Chat with Verde</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= COLLECTIONS ================= -->
+<section class="page" id="page-collections" data-page="collections">
+  <div class="page-head">
+    <p class="eyebrow">Shop by Mood</p>
+    <h1>Three <em>collections</em></h1>
+    <p>Start from a mood, not a product. Each collection is a small, ready-made corner of a home.</p>
+  </div>
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="tiles">
+        <article class="tile grade rv rv-up">
+          <img src="assets/planter.jpg" alt="Matte beige ceramic planters with green plants — The Beige Edit collection" loading="lazy" />
+          <div class="tile-shade"></div>
+          <div class="tile-body">
+            <h3>The Beige Edit</h3>
+            <p>Soft neutrals and natural texture — vases, planters and candles in warm beige.</p>
+            <button class="btn" data-shop-cat="Decor">Shop Decor</button>
+          </div>
+        </article>
+        <article class="tile grade rv rv-up" style="transition-delay:.12s">
+          <img src="assets/lamp.jpg" alt="Deep-green table lamp with a glowing cream shade — Warm Light collection" loading="lazy" />
+          <div class="tile-shade"></div>
+          <div class="tile-body">
+            <h3>Warm Light</h3>
+            <p>Lamps and candlelight that change a room the moment the sun goes down.</p>
+            <button class="btn" data-shop-cat="Lighting">Shop Lighting</button>
+          </div>
+        </article>
+        <article class="tile grade rv rv-up" style="transition-delay:.24s">
+          <img src="assets/mirror.jpg" alt="Ornate round wall mirror — Walls and Mirrors collection" loading="lazy" />
+          <div class="tile-shade"></div>
+          <div class="tile-body">
+            <h3>Walls &amp; Mirrors</h3>
+            <p>Canvas art and mirrors that make small rooms feel twice as big and bright.</p>
+            <button class="btn" data-shop-cat="Wall">Shop Wall Decor</button>
+          </div>
+        </article>
+      </div>
+      <div class="assist-strip rv rv-zoom">
+        <div>
+          <h3>Mixing two collections?</h3>
+          <p>Beige Edit + Warm Light is our most-loved pairing. Verde can build you a set.</p>
+        </div>
+        <button class="btn btn-primary" data-open-chat>Ask Verde</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section class="page" id="page-story" data-page="story">
+  <div class="page-head">
+    <p class="eyebrow">Since Day One</p>
+    <h1>Our <em>story</em></h1>
+    <p>Verde Living began with one frustration: beautiful home accessories in Pakistan were either overpriced or impossible to trust online.</p>
+  </div>
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-img grade rv rv-left">
+          <img src="assets/throw.jpg" alt="Chunky knit throw blanket draped over a light sofa in a calm beige living room" loading="lazy" />
+        </div>
+        <div class="story-copy rv rv-right">
+          <h2 style="font-size:clamp(1.9rem,5.6vw,2.6rem);margin-bottom:12px">Beige first. Green where it <em style="color:var(--accent)">counts.</em></h2>
+          <p>So we built the store we wanted to shop at. <strong>A small catalogue, honestly priced</strong>, where every piece is checked by hand before it leaves — and where you pay only when it reaches your door.</p>
+          <p>Our palette never changes: <strong>warm beige as the canvas, deep premium green as the accent</strong>. Every vase, lamp and basket we stock has to earn its place in that palette — if it doesn't sit calmly in a beige-and-green room, we don't sell it.</p>
+          <p>No warehouses of clutter. No fake discounts. Just nine pieces at a time, chosen slowly.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item rv rv-up"><span>The Spark</span><b>One overpriced vase</b><p>A single vase in a mall cost more than a week's groceries. We knew home styling in Pakistan needed an honest option.</p></div>
+        <div class="tl-item rv rv-up"><span>The Rule</span><b>Nine pieces, one palette</b><p>We set the rule that still runs the store: a tiny catalogue, beige first, deep green as the accent — nothing that doesn't earn its place.</p></div>
+        <div class="tl-item rv rv-up"><span>Today</span><b>Cash on delivery, nationwide</b><p>Every order is quality-checked, packed with care, and paid for only when it reaches your door — anywhere in Pakistan.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= STYLING ================= -->
+<section class="page" id="page-styling" data-page="styling">
+  <div class="page-head">
+    <p class="eyebrow">The Verde Way</p>
+    <h1>How to <em>style it</em></h1>
+    <p>Three simple rules our stylists use in every room — no designer needed.</p>
+  </div>
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step rv rv-left"><span class="big">01</span><h3>One hero piece</h3><p>Start with one sculptural piece — like the donut vase — on an empty shelf. Leave space around it; the calm comes from what you don't add.</p><div class="tags">Living Room · Vases · Mirrors</div></div>
+        <div class="step rv rv-up"><span class="big">02</span><h3>Light in layers</h3><p>Layer warm light at three heights: a table lamp, a candle cluster, and soft daylight. Same room, completely different evening.</p><div class="tags">Lighting · Lamps · Candles</div></div>
+        <div class="step rv rv-right"><span class="big">03</span><h3>Odd numbers</h3><p>Group planters in odd numbers and mixed sizes on one tray or step. Five beige pots read as one calm, green moment.</p><div class="tags">Corners · Planters · Baskets</div></div>
+      </div>
+      <div class="look-grid">
+        <article class="look grade rv rv-up">
+          <img src="assets/candle.webp" alt="Cluster of hand-poured soy candles glowing on a table" loading="lazy" />
+          <div class="cap"><b>Rule 02 in action</b><span>Candle clusters at coffee-table height</span><br/><button data-shop-cat="Decor">Shop candles</button></div>
+        </article>
+        <article class="look grade rv rv-up" style="transition-delay:.12s">
+          <img src="assets/mirror.jpg" alt="Round mirror reflecting light into a small room" loading="lazy" />
+          <div class="cap"><b>Rule 01 in action</b><span>One mirror, double the light</span><br/><button data-shop-cat="Wall">Shop mirrors</button></div>
+        </article>
+        <article class="look grade rv rv-up" style="transition-delay:.24s">
+          <img src="assets/basket.webp" alt="Woven basket tidying blankets beside a sofa" loading="lazy" />
+          <div class="cap"><b>Rule 03 in action</b><span>Clutter, hidden beautifully</span><br/><button data-shop-cat="Living">Shop baskets</button></div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:34px" class="rv rv-zoom">
+        <button class="btn btn-primary" data-nav="shop">Shop the styling pieces</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="page" id="page-reviews" data-page="reviews">
+  <div class="page-head">
+    <p class="eyebrow">Word of Mouth</p>
+    <h1>Customer <em>reviews</em></h1>
+    <p>Unedited words from homes across Pakistan — what arrived, how it looked, and whether they'd order again.</p>
+  </div>
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="reviews" id="allReviews"></div>
+      <div class="assist-strip rv rv-up">
+        <div>
+          <h3>Want a recommendation first?</h3>
+          <p>Tell Verde your room and budget — it will point you to the right piece.</p>
+        </div>
+        <button class="btn btn-primary" data-open-chat>Ask Verde</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" data-page="contact">
+  <div class="page-head">
+    <p class="eyebrow">We Reply Fast</p>
+    <h1>Talk to <em>us</em></h1>
+    <p>Questions about an order, a piece, or styling your room? Send a message — it opens in WhatsApp, ready to send. Or ask Verde, the assistant, any time.</p>
+  </div>
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-card rv rv-left">
+          <h3>Good to know</h3>
+          <p><strong>Delivery:</strong> 3–5 working days, all over Pakistan. Free over Rs. 5,000, otherwise Rs. 250.</p>
+          <p><strong>Payment:</strong> Cash on Delivery — pay at your doorstep.</p>
+          <p><strong>Returns:</strong> 7-day easy returns, no questions asked.</p>
+          <p><strong>Hours:</strong> Mon–Sat, 9am–9pm (PKT).</p>
+          <p><strong>Assistant:</strong> Verde, the chat assistant, answers instantly — tap the green button, bottom right.</p>
+        </div>
+        <div class="contact-card rv rv-right">
+          <h3>Send a message</h3>
+          <form id="contactForm">
+            <div class="field"><label for="ctName">Your name</label><input id="ctName" required placeholder="e.g. Ahmed Khan" /></div>
+            <div class="field"><label for="ctMsg">Message</label><textarea id="ctMsg" required placeholder="Ask about a product, your order, or styling help…"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Open in WhatsApp</button>
+          </form>
+        </div>
+      </div>
+      <div style="margin-top:34px">
+        <h2 class="rv rv-up" style="text-align:center;font-size:clamp(1.9rem,6vw,2.5rem)">Before you <em style="color:var(--accent)">write in</em></h2>
+        <div class="faq" id="contactFaq"></div>
+      </div>
+    </div>
+  </section>
+</section>
+<!-- ================= SECTION STAGE ================= -->
+<section class="page" id="page-ball" data-page="ball">
+  <div class="page-head">
+    <p class="eyebrow">The Showroom Stage · <span id="ballCatLabel">Section</span></p>
+    <h1 id="ballTitle">Section</h1>
+    <p id="ballTag">Slow evenings, soft light</p>
+    <div class="swipe-hint" id="swipeHint" aria-hidden="true">
+      <span class="sw-pill">
+        <span class="sw-anim"><span class="sw-line"></span><span class="sw-dot"></span><span class="sw-chev"></span></span>
+        <span class="sw-text">Swipe left</span>
+      </span>
+    </div>
+  </div>
+  <section class="section stage-sec" style="padding-top:8px">
+    <div class="wrap">
+      <button class="btn btn-ghost pd-back" id="ballBack">&larr; All sections</button>
+      <div class="stage" id="stageBox">
+        <div class="stage-viewport" id="stageViewport" tabindex="0" aria-label="Product stage — swipe left or right to browse this section">
+          <div class="stage-track" id="stageTrack"></div>
+        </div>
+        <button class="stage-arrow prev" id="stagePrev" aria-label="Previous piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="stage-arrow next" id="stageNext" aria-label="Next piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="stage-meta">
+        <span class="stage-count" id="stageCount"></span>
+        <span class="stage-dots" id="stageDots"></span>
+      </div>
+      <div class="stage-actions">
+        <button class="btn btn-ghost" id="stageView">View piece</button>
+        <button class="btn btn-primary" id="stageAdd">Add to Cart</button>
+      </div>
+      <p class="stage-note">Tap the piece on stage to open its page.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section class="page" id="page-product" data-page="product">
+  <section class="section" style="padding-top:22px">
+    <div class="wrap">
+      <button class="btn btn-ghost pd-back" id="pdBack">&larr; Back to shop</button>
+      <div class="pd-grid">
+        <div class="pd-img grade"><img id="pdImg" src="assets/vase.jpg" alt="" /><span class="pd-badge sale" id="pdSaleBadge">Sale</span><span class="pd-badge off" id="pdOffBadge">30% OFF</span></div>
+        <div class="pd-info">
+          <span class="card-cat" id="pdCat"></span>
+          <h1 id="pdName"></h1>
+          <div class="stars" id="pdStars"></div>
+          <p class="pd-desc" id="pdDesc"></p>
+          <div class="pd-price"><span id="pdPrice" class="price-pill">Rs. 1,899</span><s id="pdWas"></s><span class="pd-off" id="pdOff"></span></div>
+          <div class="pd-timer" id="pdTimer">
+            <span class="t-left"><span class="t-label" id="pdTimerLabel">Sale ends in</span><span class="t-after" id="pdAfter">Then the price becomes <b id="pdAfterPrice"></b></span></span>
+            <span class="t-clock" id="pdClock">--:--:--</span>
+          </div>
+          <div class="pd-colours">
+            <span class="c-label">Colour — <b id="pdColourName">Cream Beige</b></span>
+            <div class="swatches" id="pdSwatches"></div>
+            <span class="c-note">In stock · quality-checked by hand before dispatch</span>
+          </div>
+          <div class="pd-actions">
+            <div class="qty pd-qty"><button id="pdMinus" aria-label="Decrease quantity">&minus;</button><span id="pdQty">1</span><button id="pdPlus" aria-label="Increase quantity">+</button></div>
+            <button class="btn btn-primary" id="pdAdd" style="flex:1">Add to Cart</button>
+          </div>
+          <ul class="pd-meta">
+            <li>Free delivery over Rs. 5,000</li>
+            <li>Cash on Delivery</li>
+            <li>7-day easy returns</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-details">
+        <div class="pd-card rv rv-left"><h3>Specifications</h3><dl class="spec-list" id="pdSpecs"></dl></div>
+        <div class="pd-card rv rv-right"><h3>Price &amp; delivery</h3><dl class="spec-list" id="pdPriceRows"></dl><p class="pd-note">Cash on Delivery — pay at your doorstep. 7-day easy returns, no questions asked.</p></div>
+      </div>
+      <h2 class="pd-more-h">More <em>pieces</em></h2>
+      <div class="grid" id="pdMore"></div>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="25" height="25" fill="none"><path d="M24 40c0-9 1-16 6-24-8 1-14 4-18 10 6-1 9 1 12 5 3-4 6-6 12-5-4-6-10-9-18-10 5 8 6 15 6 24Z" fill="#1E3D2C"/><path d="M24 42V26" stroke="#1E3D2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="logo-text">
+            <span class="logo-name">Verde <em>Living</em></span>
+            <span class="logo-tag">Home Accessories</span>
+          </span>
+        </div>
+        <p>Simple, premium home accessories — curated in beige &amp; green, delivered across Pakistan.</p>
+      </div>
+      <div><h4>Explore</h4><a data-nav="home">Home</a><a data-nav="shop">Shop</a><a data-nav="collections">Collections</a><a data-nav="story">Our Story</a></div>
+      <div><h4>Help</h4><a data-nav="styling">Styling Ideas</a><a data-nav="reviews">Reviews</a><a data-nav="contact">Contact Us</a><a data-open-chat>Chat with Verde</a></div>
+      <div><h4>Good to know</h4><a data-nav="contact">Free delivery over Rs. 5,000</a><a data-nav="contact">Cash on Delivery</a><a data-nav="contact">7-day easy returns</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 Verde Living — Home Accessories Store. Prices in PKR, delivery across Pakistan.</div>
+  </div>
+</footer>
+
+<!-- MOBILE TAB BAR -->
+<nav class="tabbar" aria-label="Mobile">
+  <a data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</a>
+  <a data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Shop</a>
+  <a data-nav="collections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-5 .6-9 3.4-13.6C10.9 8 7.2 9.7 4.8 13c3.4-.6 5.1.6 7.2 2.8C14.1 13.6 15.8 12.4 19.2 13 16.8 9.7 13.1 8 8.6 7.4 11.4 12 12 16 12 21Z"/></svg>Collections</a>
+  <a data-nav="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 14 8.6l4.5.6-3.3 3.1.8 4.5L12 14.7l-4 2.1.8-4.5L5.5 9.2 10 8.6z"/></svg>Reviews</a>
+  <button id="tabCartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Cart<span class="cart-count" data-count>0</span></button>
+</nav>
+</div><!-- /#app -->
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="close-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+    <p class="ship-note" id="shipNote">Delivery calculated at checkout · Free over Rs. 5,000</p>
+    <button class="btn btn-primary" id="checkoutBtn">Checkout — Cash on Delivery</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="modal-box">
+    <button class="close-btn" id="closeModal" aria-label="Close checkout" style="position:absolute;top:16px;right:16px">✕</button>
+    <h3>Place your order</h3>
+    <p style="color:var(--muted);margin-top:0;font-weight:300">Fill this in, then copy your order summary and send it to us on WhatsApp or email to confirm. Payment is cash on delivery.</p>
+    <form id="orderForm">
+      <div class="field"><label for="custName">Full name</label><input id="custName" required placeholder="e.g. Ahmed Khan" /></div>
+      <div class="field"><label for="custPhone">Phone / WhatsApp</label><input id="custPhone" required placeholder="03xx-xxxxxxx" /></div>
+      <div class="field"><label for="custAddr">Complete address</label><input id="custAddr" required placeholder="House, street, area, city" /></div>
+      <div class="field"><label>Order summary</label><textarea id="orderSummary" readonly></textarea></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="copyOrderBtn" style="flex:1">Copy Order Summary</button>
+        <a class="btn btn-ghost" id="waLink" href="#" target="_blank" rel="noopener" style="flex:1">Send on WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" aria-label="Open chat with Verde, the store assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>
+  Ask Verde
+  <span class="ping" aria-hidden="true"></span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with Verde, the Verde Living assistant">
+  <div class="chat-head">
+    <span class="chat-avatar" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M24 40c0-9 1-16 6-24-8 1-14 4-18 10 6-1 9 1 12 5 3-4 6-6 12-5-4-6-10-9-18-10 5 8 6 15 6 24Z" fill="#1E3D2C"/><path d="M24 42V26" stroke="#1E3D2C" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </span>
+    <span style="flex:1;min-width:0"><b>Verde</b><span>Store assistant · replies instantly</span></span>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips">
+    <button data-chip="delivery">Delivery info</button>
+    <button data-chip="bestsellers">Bestsellers</button>
+    <button data-chip="discount">Any discount?</button>
+    <button data-chip="budget">Under Rs. 2,500</button>
+    <button data-chip="returns">Returns</button>
+    <button data-chip="order">How to order</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask about a vase, price, delivery…" aria-label="Type your message" autocomplete="off" />
+    <button class="chat-send" type="submit" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>
+    </button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS = [
+  {id:1, name:"Donut Ceramic Vase — Set of 3", cat:"Decor", price:3499, was:4999, img:"assets/vase.jpg", alt:"Set of three matte cream donut-shaped ceramic vases with dried leaves", desc:"Sculptural matte vases in three sizes. The easiest way to finish a shelf or console.", badge:"Bestseller", rating:"4.9", reviews:132},
+  {id:2, name:"Aurelia Deep-Green Table Lamp", cat:"Lighting", price:8999, was:11999, img:"assets/lamp.jpg", alt:"Modern deep-green table lamp with a cream fabric shade glowing warmly", desc:"Warm, soft light with a sculpted deep-green base. Made for side tables and bedside corners.", badge:"Sale", rating:"4.8", reviews:86},
+  {id:3, name:"Hand-Poured Soy Candle — Set of 6", cat:"Decor", price:1899, was:2600, img:"assets/candle.webp", alt:"Set of small handmade soy wax scented candles in glass jars", desc:"Six gentle fragrances, clean-burning soy wax. Calm evenings, sorted.", badge:"Bestseller", rating:"4.9", reviews:214},
+  {id:4, name:"Abstract Canvas Wall Art", cat:"Wall", price:6499, was:8500, img:"assets/wallart.webp", alt:"Large abstract canvas painting in soft cream and beige above a sofa", desc:"One large piece that pulls the whole living room together. Ready to hang.", badge:"", rating:"4.7", reviews:58},
+  {id:5, name:"Chunky Knit Throw Blanket", cat:"Living", price:2999, was:4200, img:"assets/throw.jpg", alt:"Thick chunky knit throw blanket draped over a light sofa", desc:"Heavy, soft and warm. Drapes beautifully over any sofa or bed.", badge:"Sale", rating:"4.8", reviews:97},
+  {id:6, name:"Ornate Round Wall Mirror", cat:"Wall", price:7499, was:9800, img:"assets/mirror.jpg", alt:"Large round wall mirror with an ornate frame", desc:"Makes small rooms feel twice as big and twice as bright. Secure wall fitting included.", badge:"", rating:"4.8", reviews:64},
+  {id:7, name:"Matte Ceramic Planter — Set of 5", cat:"Decor", price:2799, was:3900, img:"assets/planter.jpg", alt:"Set of matte beige ceramic plant pots in different sizes with green plants", desc:"Five sizes in soft matte beige. Your plants, but make them decor.", badge:"Bestseller", rating:"4.9", reviews:178},
+  {id:8, name:"Woven Storage Basket with Handles", cat:"Living", price:2299, was:3100, img:"assets/basket.webp", alt:"Large woven straw storage basket with leather handles", desc:"Blankets, toys, laundry — hidden in plain sight, beautifully.", badge:"", rating:"4.7", reviews:73},
+  {id:9, name:"Wooden Utensil Holder — Kitchen Organiser", cat:"Kitchen", price:1699, was:2400, img:"assets/kitchen.webp", alt:"Wooden kitchen utensil holder filled with wooden spoons and spatulas", desc:"A tidy counter in one move. Solid wood, wipes clean in seconds.", badge:"Sale", rating:"4.8", reviews:109}
+];
+var REVIEWS = [
+  {text:"The planter set completely changed my shelf. The beige is exactly like the photos — soft, not yellow. Ordered Tuesday, arrived Friday, paid cash at the door.", name:"Ayesha K.", meta:"Lahore · Matte Ceramic Planter Set", stars:5},
+  {text:"I was nervous ordering a lamp online, but it came packed like glass jewellery. The warm light in the evening is honestly my favourite part of the house now.", name:"Bilal R.", meta:"Karachi · Aurelia Deep-Green Table Lamp", stars:5},
+  {text:"Candles smell gentle, not artificial. My mother took two of the six for her room — I have already ordered a second set.", name:"Mahnoor S.", meta:"Islamabad · Soy Candle Set of 6", stars:5},
+  {text:"The donut vases look far more expensive than they are. Two guests asked where they were from in the first week.", name:"Fatima Z.", meta:"Faisalabad · Donut Ceramic Vase Set", stars:5},
+  {text:"Throw blanket is heavy and soft, exactly as described. Delivery took four days to Multan and the return policy gave me confidence to try.", name:"Usman T.", meta:"Multan · Chunky Knit Throw", stars:4},
+  {text:"The mirror made our small lounge feel twice as bright. Fitting was included and it went up in ten minutes.", name:"Hira A.", meta:"Rawalpindi · Ornate Round Wall Mirror", stars:5}
+];
+var FAQS = [
+  {q:"How long does delivery take?", a:"3–5 working days, anywhere in Pakistan. Every piece is quality-checked and packed securely before dispatch, and fragile items get extra padding."},
+  {q:"How do I pay?", a:"Cash on Delivery — you pay at your doorstep when your order arrives. No card, no advance payment, no account needed."},
+  {q:"What does delivery cost?", a:"Delivery is FREE on orders over Rs. 5,000. Below that, a flat Rs. 250 applies — the cart shows you exactly how close you are to free delivery."},
+  {q:"Can I return a piece?", a:"Yes — 7-day easy returns, no questions asked. If a piece doesn't sit right in your room, send it back within a week of delivery."},
+  {q:"How do I place an order?", a:"Add pieces to your cart, tap Checkout, fill in your name, phone and address, then copy the order summary and send it to us on WhatsApp. We confirm, pack, and ship — you pay on delivery."},
+  {q:"Is there a discount for first orders?", a:"Yes — join The Verde List on the home page and your 10% first-order code (VERDE10) appears right away. Mention it when you send your order."}
+];
+var CATEGORIES = ["All","Decor","Lighting","Wall","Living","Kitchen"];
+var activeCat = "All";
+var activeSort = "featured";
+var cart = {};
+var lastCount = 0;
+var currentPage = "home";
+
+function fmt(n){ return "Rs. " + n.toLocaleString("en-PK"); }
+function $(id){ return document.getElementById(id); }
+function starStr(n){ var s=""; for(var i=0;i<5;i++) s += i<n ? "★" : "☆"; return s; }
+function offPct(p){ return Math.round((1 - p.price/p.was) * 100); }
+
+/* ---------- Marquee ---------- */
+(function(){
+  var items = ["Free delivery over Rs. 5,000","Cash on Delivery","7-day easy returns","Quality checked by hand","The Beige Edit is live","10% off first order — VERDE10"];
+  var html = "";
+  for(var r=0;r<2;r++) for(var i=0;i<items.length;i++) html += "<span>" + items[i] + " <i>✦</i></span>";
+  var mt = $("marqueeTrack"); if(mt) mt.innerHTML = html;
+})();
+
+/* ---------- Gate sound — a soft, pleasant chime as the door opens ----------
+   Synthesised live with WebAudio (no audio file needed): a gentle airy
+   whoosh under two warm bell notes, kept quiet so it feels premium,
+   never harsh. Starts on the tap itself, so the browser allows it. */
+var gateCtx = null;
+function playGateSound(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!gateCtx) gateCtx = new AC();
+    var ctx = gateCtx;
+    if(ctx.state === "suspended") ctx.resume();
+    var t = ctx.currentTime;
+
+    /* Master gain — soft overall level */
+    var master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, t);
+    master.gain.exponentialRampToValueAtTime(0.16, t + 0.12);
+    master.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
+    master.connect(ctx.destination);
+
+    /* Airy whoosh — filtered noise swelling as the leaves swing */
+    var len = Math.floor(ctx.sampleRate * 1.6);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    var bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(420, t);
+    bp.frequency.exponentialRampToValueAtTime(1150, t + 0.85);
+    bp.frequency.exponentialRampToValueAtTime(520, t + 1.55);
+    var noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.0001, t);
+    noiseGain.gain.exponentialRampToValueAtTime(0.32, t + 0.55);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    noise.connect(bp); bp.connect(noiseGain); noiseGain.connect(master);
+    noise.start(t); noise.stop(t + 1.65);
+
+    /* Warm bell notes — a soft rising chime (E5, then B5 with a G#5 shimmer) */
+    function bell(freq, start, peak, dur){
+      var osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(peak, start + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(g); g.connect(master);
+      osc.start(start); osc.stop(start + dur + 0.05);
+      /* faint harmonic sparkle an octave up */
+      var osc2 = ctx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.value = freq * 2;
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, start);
+      g2.gain.exponentialRampToValueAtTime(peak * 0.22, start + 0.04);
+      g2.gain.exponentialRampToValueAtTime(0.0001, start + dur * 0.55);
+      osc2.connect(g2); g2.connect(master);
+      osc2.start(start); osc2.stop(start + dur);
+    }
+    bell(659.25, t + 0.08, 0.5, 1.5);   /* E5 — the latch lifts */
+    bell(830.61, t + 0.34, 0.34, 1.6);  /* G#5 — the swing */
+    bell(987.77, t + 0.58, 0.42, 1.8);  /* B5 — stepping inside */
+  }catch(e){ /* sound is a garnish — never block the door */ }
+}
+
+/* ---------- Door entrance (unchanged) ---------- */
+var entered = false;
+function enterStore(){
+  if(entered) return;
+  entered = true;
+  playGateSound();
+  var ent = $("entrance");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ent.classList.add("opening");
+  var wait = reduced ? 60 : 1750;
+  setTimeout(function(){
+    ent.classList.add("gone");
+    document.body.classList.remove("locked");
+    var app = $("app");
+    app.classList.add("entered");
+    app.removeAttribute("aria-hidden");
+    setTimeout(function(){ ent.style.display = "none"; }, 1000);
+    observeReveals();
+  }, wait);
+}
+$("enterBtn").addEventListener("click", enterStore);
+$("doorFrame").addEventListener("click", enterStore);
+
+/* ---------- Page navigation ---------- */
+function goToPage(name){
+  var pages = document.querySelectorAll(".page");
+  for(var i=0;i<pages.length;i++) pages[i].classList.toggle("active", pages[i].getAttribute("data-page") === name);
+  currentPage = name;
+  var navs = document.querySelectorAll("[data-nav]");
+  for(var j=0;j<navs.length;j++) navs[j].classList.toggle("on", navs[j].getAttribute("data-nav") === name);
+  window.scrollTo({top:0, behavior:"auto"});
+  if(name === "shop") renderProducts(true);
+  requestAnimationFrame(function(){ observeReveals(); });
+}
+function bindNav(scope){
+  var els = scope.querySelectorAll("[data-nav]");
+  for(var n=0;n<els.length;n++){
+    if(els[n]._navBound) continue;
+    els[n]._navBound = true;
+    els[n].addEventListener("click", function(e){ e.preventDefault(); goToPage(this.getAttribute("data-nav")); });
+  }
+}
+bindNav(document);
+function bindShopCats(scope){
+  var btns = scope.querySelectorAll("[data-shop-cat]");
+  for(var s=0;s<btns.length;s++){
+    if(btns[s]._catBound) continue;
+    btns[s]._catBound = true;
+    btns[s].addEventListener("click", function(){
+      activeCat = this.getAttribute("data-shop-cat");
+      renderFilters();
+      goToPage("shop");
+    });
+    btns[s].addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); this.click(); }
+    });
+  }
+}
+bindShopCats(document);
+
+/* ---------- Products ---------- */
+function cardHTML(p, i, animate){
+  return '<article class="card'+(animate?' anim':'')+'"'+(animate?' style="--d:'+(i*0.07).toFixed(2)+'s"':'')+'>'
+    + '<div class="card-img grade" data-view="'+p.id+'" role="button" aria-label="View product" style="cursor:pointer"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" />'
+    + (p.badge ? '<span class="badge'+(p.badge==="Sale"?' sale':'')+'">'+p.badge+'</span>' : '')
+    + '<span class="off-tag">−'+offPct(p)+'%</span>'
+    + '<button class="quick-add" data-add="'+p.id+'">Quick Add to Cart</button>'
+    + '</div><div class="card-body">'
+    + '<span class="card-cat">'+p.cat+'</span>'
+    + '<h3 data-view="'+p.id+'" style="cursor:pointer">'+p.name+'</h3>'
+    + '<div class="stars">'+starStr(Math.round(parseFloat(p.rating)))+'<span>'+p.rating+' ('+p.reviews+')</span></div>'
+    + '<p class="card-desc">'+p.desc+'</p>'
+    + '<div class="price-row"><span class="price"><s>'+fmt(p.was)+'</s>'+fmt(p.price)+'</span>'
+    + '<button class="add-btn" data-add="'+p.id+'">Add to Cart</button></div>'
+    + '</div></article>';
+}
+function renderFilters(){
+  $("filters").innerHTML = CATEGORIES.map(function(c){
+    return '<button class="chip'+(c===activeCat?' active':'')+'" data-cat="'+c+'">'+c+(c==="Wall"?" Decor":"")+'</button>';
+  }).join("");
+  var chips = document.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener("click", function(){
+      var cat = this.getAttribute("data-cat");
+      if(cat === activeCat){ renderProducts(true); return; }
+      activeCat = cat; renderFilters(); renderProducts(true);
+    });
+  }
+}
+function sortedList(list){
+  var out = list.slice();
+  if(activeSort === "price-asc") out.sort(function(a,b){ return a.price-b.price; });
+  else if(activeSort === "price-desc") out.sort(function(a,b){ return b.price-a.price; });
+  else if(activeSort === "name") out.sort(function(a,b){ return a.name < b.name ? -1 : 1; });
+  else if(activeSort === "discount") out.sort(function(a,b){ return offPct(b)-offPct(a); });
+  return out;
+}
+function renderProducts(animate){
+  var q = ($("searchInput").value||"").toLowerCase().trim();
+  var list = PRODUCTS.filter(function(p){
+    var okCat = activeCat==="All" || p.cat===activeCat;
+    var okQ = !q || (p.name+" "+p.cat+" "+p.desc).toLowerCase().indexOf(q)>-1;
+    return okCat && okQ;
+  });
+  list = sortedList(list);
+  $("resultCount").textContent = list.length + (list.length===1 ? " piece" : " pieces") + (activeCat!=="All" ? " in " + activeCat : "") + (q ? " matching “"+q+"”" : "");
+  if(!list.length){
+    $("productGrid").innerHTML = '<div class="empty">No accessories match that search. Try “vase”, “lamp” or clear the category filter — or ask Verde, the assistant, for a suggestion.</div>';
+    return;
+  }
+  $("productGrid").innerHTML = list.map(function(p, i){ return cardHTML(p, i, animate); }).join("");
+  bindAddButtons($("productGrid")); bindCardViews($("productGrid"));
+}
+function renderFeatured(){
+  if(!$("featuredGrid")) return;
+  var best = PRODUCTS.filter(function(p){ return p.badge === "Bestseller"; });
+  $("featuredGrid").innerHTML = best.map(function(p, i){ return cardHTML(p, i, false); }).join("");
+  bindAddButtons($("featuredGrid")); bindCardViews($("featuredGrid"));
+}
+function bindAddButtons(scope){
+  var btns = scope.querySelectorAll("[data-add]");
+  for(var i=0;i<btns.length;i++){
+    if(btns[i]._addBound) continue;
+    btns[i]._addBound = true;
+    btns[i].addEventListener("click", function(){ addToCart(parseInt(this.getAttribute("data-add"),10)); });
+  }
+}
+$("sortSelect").addEventListener("change", function(){ activeSort = this.value; renderProducts(true); });
+$("searchInput").addEventListener("input", function(){ renderProducts(false); });
+
+/* ---------- Reviews & FAQ ---------- */
+function reviewHTML(r, i, animClass, delay){
+  return '<div class="review rv '+animClass+'"'+(delay?' style="transition-delay:'+delay+'s"':'')+'>'
+    + '<div class="stars">'+starStr(r.stars)+'</div>'
+    + '<p>'+r.text+'</p><b>'+r.name+'</b><span>'+r.meta+'</span></div>';
+}
+if($("homeReviews")) $("homeReviews").innerHTML = REVIEWS.slice(0,3).map(function(r,i){ return reviewHTML(r, i, i===0?"rv-left":(i===1?"rv-up":"rv-right"), 0); }).join("");
+$("allReviews").innerHTML = REVIEWS.map(function(r,i){ return reviewHTML(r, i, "rv-up", (i%3)*0.12); }).join("");
+function faqHTML(){
+  return FAQS.map(function(f){
+    return '<div class="faq-item"><button class="faq-q" aria-expanded="false">'+f.q+'<span class="fx">+</span></button>'
+      + '<div class="faq-a"><p>'+f.a+'</p></div></div>';
+  }).join("");
+}
+if($("homeFaq")) $("homeFaq").innerHTML = faqHTML();
+$("contactFaq").innerHTML = faqHTML();
+function bindFaq(scope){
+  var items = scope.querySelectorAll(".faq-item");
+  for(var i=0;i<items.length;i++){
+    (function(item){
+      var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+      q.addEventListener("click", function(){
+        var open = item.classList.toggle("open");
+        q.setAttribute("aria-expanded", open ? "true" : "false");
+        a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+      });
+    })(items[i]);
+  }
+}
+bindFaq(document);
+
+/* ---------- Cart ---------- */
+function cartCountTotal(){ var n=0; for(var k in cart) n+=cart[k]; return n; }
+function cartMoneyTotal(){
+  var t=0; for(var k in cart){ var p=PRODUCTS.find(function(x){return x.id==k;}); if(p) t+=effPrice(p)*cart[k]; } return t;
+}
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCartUI();
+  var p=PRODUCTS.find(function(x){return x.id===id;});
+  showToast("Added to cart — " + (p?p.name:""));
+}
+function updateCartUI(){
+  var n = cartCountTotal();
+  var badges = document.querySelectorAll("[data-count]");
+  for(var b=0;b<badges.length;b++){
+    badges[b].textContent = n;
+    if(n !== lastCount){ badges[b].classList.remove("bump"); void badges[b].offsetWidth; badges[b].classList.add("bump"); }
+  }
+  lastCount = n;
+  var box = $("cartItems");
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    box.innerHTML = '<div class="cart-empty">Your cart is empty.<br/>Add something beautiful from the shop.</div>';
+  } else {
+    box.innerHTML = ids.map(function(id){
+      var p=PRODUCTS.find(function(x){return x.id==id;});
+      return '<div class="cart-item"><span class="thumb grade"><img src="'+p.img+'" alt="" /></span>'
+        + '<div><h4>'+p.name+'</h4><p>'+fmt(effPrice(p))+' each</p>'
+        + '<div class="qty"><button data-dec="'+id+'" aria-label="Decrease quantity">−</button><span>'+cart[id]+'</span><button data-inc="'+id+'" aria-label="Increase quantity">+</button></div>'
+        + '<button class="remove" data-remove="'+id+'">Remove</button></div>'
+        + '<strong>'+fmt(effPrice(p)*cart[id])+'</strong></div>';
+    }).join("");
+    var inc=document.querySelectorAll("[data-inc]"), dec=document.querySelectorAll("[data-dec]"), rem=document.querySelectorAll("[data-remove]");
+    for(var i=0;i<inc.length;i++) inc[i].addEventListener("click", function(){ cart[this.getAttribute("data-inc")]++; updateCartUI(); });
+    for(var j=0;j<dec.length;j++) dec[j].addEventListener("click", function(){ var id=this.getAttribute("data-dec"); cart[id]--; if(cart[id]<=0) delete cart[id]; updateCartUI(); });
+    for(var k=0;k<rem.length;k++) rem[k].addEventListener("click", function(){ delete cart[this.getAttribute("data-remove")]; updateCartUI(); });
+  }
+  var total = cartMoneyTotal();
+  $("cartTotal").textContent = fmt(total);
+  $("shipNote").textContent = total>=5000 ? "You have FREE delivery · Cash on Delivery" : "Add "+fmt(5000-total)+" more for FREE delivery · Cash on Delivery available";
+  $("checkoutBtn").disabled = !ids.length;
+  $("checkoutBtn").style.opacity = ids.length ? "1" : ".5";
+}
+function openCart(){ $("cartDrawer").classList.add("open"); $("overlay").classList.add("open"); }
+function closeCart(){ $("cartDrawer").classList.remove("open"); $("overlay").classList.remove("open"); $("checkoutModal").classList.remove("open"); }
+function buildSummary(){
+  var lines = ["New Order — Verde Living", "--------------------------"];
+  var ids = Object.keys(cart);
+  for(var i=0;i<ids.length;i++){
+    var p=PRODUCTS.find(function(x){return x.id==ids[i];});
+    lines.push("• "+p.name+"  x"+cart[ids[i]]+"  —  "+fmt(effPrice(p)*cart[ids[i]]));
+  }
+  var total = cartMoneyTotal();
+  lines.push("--------------------------");
+  lines.push("Delivery: " + (total>=5000 ? "FREE" : "Rs. 250"));
+  lines.push("TOTAL (Cash on Delivery): " + fmt(total + (total>=5000?0:250)));
+  var name=$("custName").value.trim(), phone=$("custPhone").value.trim(), addr=$("custAddr").value.trim();
+  if(name) lines.push("Name: "+name);
+  if(phone) lines.push("Phone: "+phone);
+  if(addr) lines.push("Address: "+addr);
+  return lines.join("\n");
+}
+function showToast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+var _ba = $("bannerAdd"); if(_ba) _ba.addEventListener("click", function(){ addToCart(7); });
+$("cartBtn").addEventListener("click", openCart);
+$("tabCartBtn").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("overlay").addEventListener("click", closeCart);
+$("checkoutBtn").addEventListener("click", function(){
+  if(!cartCountTotal()) return;
+  closeCart();
+  $("orderSummary").value = buildSummary();
+  $("waLink").href = "https://wa.me/?text=" + encodeURIComponent(buildSummary());
+  $("checkoutModal").classList.add("open"); $("overlay").classList.add("open");
+});
+$("closeModal").addEventListener("click", closeCart);
+["custName","custPhone","custAddr"].forEach(function(id){
+  $(id).addEventListener("input", function(){ $("orderSummary").value=buildSummary(); $("waLink").href="https://wa.me/?text="+encodeURIComponent(buildSummary()); });
+});
+$("copyOrderBtn").addEventListener("click", function(){
+  var txt = buildSummary(); $("orderSummary").value = txt;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ showToast("Order summary copied — send it to us to confirm your order."); }, function(){ showToast("Copy failed — long-press the summary to copy it."); });
+  } else { $("orderSummary").select(); showToast("Summary selected — copy it and send it to us to confirm."); }
+});
+$("orderForm").addEventListener("submit", function(e){ e.preventDefault(); });
+if($("newsForm")) $("newsForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("newsEmail").value.trim();
+  if(!email) return;
+  $("newsMsg").textContent = "Welcome to Verde Living — your 10% code is VERDE10. Mention it when you send your order.";
+  showToast("Subscribed — code VERDE10 unlocked");
+  $("newsForm").reset();
+});
+$("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("ctName").value.trim(), msg = $("ctMsg").value.trim();
+  var text = "Hello Verde Living! I am " + name + ".\n" + msg;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  showToast("Opening WhatsApp with your message…");
+});
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeCart(); closeChat(); } });
+
+/* ---------- Scroll reveals + counters ---------- */
+var io = null, cio = null;
+function observeReveals(){
+  var rvs = document.querySelectorAll(".rv:not(.in)");
+  if(!("IntersectionObserver" in window)){
+    for(var a=0;a<rvs.length;a++) rvs[a].classList.add("in");
+  } else {
+    if(!io){
+      io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, {threshold:.08});
+    }
+    for(var r=0;r<rvs.length;r++) io.observe(rvs[r]);
+  }
+  var counters = document.querySelectorAll("[data-counter]:not(.counted)");
+  if(!("IntersectionObserver" in window)){
+    for(var c=0;c<counters.length;c++) runCounter(counters[c]);
+  } else {
+    if(!cio){
+      cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ runCounter(en.target); cio.unobserve(en.target); } });
+      }, {threshold:.4});
+    }
+    for(var d=0;d<counters.length;d++) cio.observe(counters[d]);
+  }
+}
+function runCounter(el){
+  el.classList.add("counted");
+  var target = parseInt(el.getAttribute("data-counter"),10);
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){ el.textContent = target; return; }
+  var start = null, dur = 1300;
+  function tick(ts){
+    if(!start) start = ts;
+    var p = Math.min((ts-start)/dur, 1);
+    var eased = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(target * eased);
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- CHATBOT — Verde, the store assistant ---------- */
+var chatOpened = false;
+function openChat(){
+  $("chatPanel").classList.add("open");
+  $("chatFab").style.display = "none";
+  if(!chatOpened){
+    chatOpened = true;
+    botSay("Assalam-o-Alaikum, and welcome to <b>Verde Living</b>. I am Verde, the store assistant. Ask me about any piece, a price, delivery, or returns — or tap a shortcut below.");
+  }
+  setTimeout(function(){ $("chatInput").focus(); }, 350);
+}
+function closeChat(){
+  $("chatPanel").classList.remove("open");
+  $("chatFab").style.display = "";
+}
+var fabSuppress = false;
+$("chatFab").addEventListener("click", function(){ if(fabSuppress){ fabSuppress = false; return; } openChat(); });
+$("chatClose").addEventListener("click", closeChat);
+
+/* ---------- Chatbot — floating & draggable (button + panel) ---------- */
+(function(){
+  function makeDraggable(el, handle, onDragEnd){
+    var drag = null;
+    handle.addEventListener("pointerdown", function(e){
+      if(handle !== el && e.target.closest && e.target.closest("button, input, a")) return;
+      var r = el.getBoundingClientRect();
+      drag = {x:e.clientX, y:e.clientY, l:r.left, t:r.top, moved:false};
+      el.classList.add("dragging");
+      if(handle.setPointerCapture){ try{ handle.setPointerCapture(e.pointerId); }catch(_){} }
+    });
+    handle.addEventListener("pointermove", function(e){
+      if(!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!drag.moved && Math.abs(dx) + Math.abs(dy) > 7) drag.moved = true;
+      if(drag.moved){
+        var w = el.offsetWidth, h = el.offsetHeight;
+        var nl = Math.min(Math.max(drag.l + dx, 4), window.innerWidth - w - 4);
+        var nt = Math.min(Math.max(drag.t + dy, 4), window.innerHeight - h - 4);
+        el.style.left = nl + "px"; el.style.top = nt + "px";
+        el.style.right = "auto"; el.style.bottom = "auto";
+        if(el === $("chatPanel")) el.style.width = w + "px";
+      }
+    });
+    function end(){
+      if(!drag) return;
+      var wasMoved = drag.moved;
+      drag = null;
+      el.classList.remove("dragging");
+      if(wasMoved && onDragEnd) onDragEnd();
+    }
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+  var fab = $("chatFab");
+  makeDraggable(fab, fab, function(){
+    fabSuppress = true;
+    setTimeout(function(){ fabSuppress = false; }, 120);
+  });
+  var panel = $("chatPanel");
+  var head = panel.querySelector(".chat-head");
+  if(head) makeDraggable(panel, head, null);
+})();
+$("chatBtnTop").addEventListener("click", openChat);
+var _hc = $("heroChatBtn"); if(_hc) _hc.addEventListener("click", openChat);
+var openChatEls = document.querySelectorAll("[data-open-chat]");
+for(var oc=0; oc<openChatEls.length; oc++) openChatEls[oc].addEventListener("click", function(e){ e.preventDefault(); openChat(); });
+
+function scrollChat(){ var b = $("chatBody"); b.scrollTop = b.scrollHeight; }
+function addMsg(html, who){
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  d.innerHTML = html;
+  $("chatBody").appendChild(d);
+  scrollChat();
+  return d;
+}
+function miniHTML(p){
+  return '<div class="mini"><img src="'+p.img+'" alt="" /><span class="mi"><b>'+p.name+'</b><span>'+fmt(p.price)+' · was '+fmt(p.was)+'</span></span><button data-chat-add="'+p.id+'">Add</button></div>';
+}
+function botSay(html, products){
+  var t = addMsg('<span class="typing"><i></i><i></i><i></i></span>', "bot");
+  var delay = 550 + Math.min(html.length * 4, 700);
+  setTimeout(function(){
+    t.innerHTML = html + (products ? products.map(miniHTML).join("") : "");
+    var btns = t.querySelectorAll("[data-chat-add]");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        addToCart(parseInt(this.getAttribute("data-chat-add"),10));
+        this.textContent = "Added ✓";
+        this.disabled = true;
+      });
+    }
+    var navs = t.querySelectorAll("[data-chat-nav]");
+    for(var j=0;j<navs.length;j++){
+      navs[j].addEventListener("click", function(){ closeChat(); goToPage(this.getAttribute("data-chat-nav")); });
+    }
+    scrollChat();
+  }, delay);
+}
+function findProducts(text){
+  var words = text.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length > 2; });
+  var scored = PRODUCTS.map(function(p){
+    var hay = (p.name + " " + p.cat + " " + p.desc).toLowerCase();
+    var score = 0;
+    words.forEach(function(w){ if(hay.indexOf(w) > -1) score++; });
+    return {p:p, score:score};
+  }).filter(function(x){ return x.score > 0; });
+  scored.sort(function(a,b){ return b.score - a.score; });
+  return scored.map(function(x){ return x.p; });
+}
+function botReply(raw){
+  var text = " " + raw.toLowerCase() + " ";
+  var has = function(){ for(var i=0;i<arguments.length;i++) if(text.indexOf(arguments[i]) > -1) return true; return false; };
+
+  if(has("cart") && has("checkout","check out","total","view","show","open")){
+    var n = cartCountTotal(), tot = cartMoneyTotal();
+    if(!n) botSay("Your cart is empty right now. The <b>Soy Candle Set</b> at "+fmt(1899)+" is the easiest first piece — shall I add it?", [PRODUCTS[2]]);
+    else botSay("You have <b>"+n+" item"+(n>1?"s":"")+"</b> in your cart, totalling <b>"+fmt(tot)+"</b> (delivery "+(tot>=5000?"is FREE":"is Rs. 250 — free over Rs. 5,000")+"). Tap the cart icon at the top to review and check out with Cash on Delivery.");
+    return;
+  }
+  if(has("discount","offer","coupon","code","promo","sale","% off","cheap")){
+    botSay("Two ways to save right now:<br/>• Every piece is already on sale — up to <b>30% off</b> the original price.<br/>• Join The Verde List on the home page for the <b>VERDE10</b> code — 10% off your first order. Mention it when you send your order summary.");
+    return;
+  }
+  if(has("deliver","delivery","shipping","ship","days","arrive","long")){
+    botSay("Delivery takes <b>3–5 working days</b>, anywhere in Pakistan. It is <b>FREE over Rs. 5,000</b> — otherwise a flat Rs. 250. Every piece is quality-checked and packed securely before it leaves us.");
+    return;
+  }
+  if(has("cod","cash","pay","payment","card","online payment")){
+    botSay("We keep it simple: <b>Cash on Delivery</b>. You pay at your doorstep when your order arrives — no card and no advance payment needed.");
+    return;
+  }
+  if(has("return","refund","exchange","change my mind","warranty","broken","damag")){
+    botSay("No stress — we offer <b>7-day easy returns</b>, no questions asked. If a piece arrives damaged or just doesn't sit right in your room, message us from the Contact page within a week and we will sort it.");
+    return;
+  }
+  if(has("order","buy","purchase","checkout","check out","how to")){
+    botSay("Ordering takes a minute:<br/>1. Add pieces to your cart.<br/>2. Tap <b>Checkout</b> and fill in your name, phone and address.<br/>3. Copy the order summary and send it to us on <b>WhatsApp</b>.<br/>We confirm and ship — you pay cash on delivery.<button class='link-btn' data-chat-nav='shop'>Take me to the shop</button>");
+    return;
+  }
+  if(has("bestseller","best seller","popular","best","top","recommend","suggest","favourite","favorite")){
+    var best = PRODUCTS.filter(function(p){ return p.badge === "Bestseller"; });
+    botSay("These three are our <b>bestsellers</b> — the pieces customers reorder and gift the most. Tap Add and I will put one straight in your cart:", best);
+    return;
+  }
+  if(has("under","below","budget","less than","sasta","sasti")){
+    var m = raw.replace(/[^0-9]/g,"");
+    var limit = m ? parseInt(m,10) : 2500;
+    if(limit < 100) limit = limit * 1000;
+    var under = PRODUCTS.filter(function(p){ return p.price <= limit; });
+    if(under.length) botSay("Here is everything at or under <b>"+fmt(limit)+"</b> — all on sale, all Cash on Delivery:", under);
+    else botSay("Nothing sits under "+fmt(limit)+" right now — our lowest-priced piece is the <b>Wooden Utensil Holder</b> at "+fmt(1699)+".", [PRODUCTS[8]]);
+    return;
+  }
+  if(has("lamp","light","lighting")){ botSay("For warm evening light, this is the one — sculpted deep-green base, soft cream shade:", [PRODUCTS[1]]); return; }
+  if(has("candle","candles","fragrance","smell")){ botSay("Six hand-poured soy candles, six gentle fragrances — our most-reviewed piece:", [PRODUCTS[2]]); return; }
+  if(has("vase","vases","donut")){ botSay("The donut vases are our signature shelf piece — three sizes in one set:", [PRODUCTS[0]]); return; }
+  if(has("planter","plant","plants","pot","pots")){ botSay("Five matte beige pots in graduated sizes — made for the odd-number styling rule:", [PRODUCTS[6]]); return; }
+  if(has("mirror")){ botSay("One mirror, double the light — it makes small rooms feel twice as big:", [PRODUCTS[5]]); return; }
+  if(has("throw","blanket","sofa")){ botSay("Heavy, soft and warm — it drapes beautifully over any sofa or bed:", [PRODUCTS[4]]); return; }
+  if(has("basket","storage","organise","organize","tidy")){ botSay("Blankets, toys, laundry — hidden in plain sight, beautifully:", [PRODUCTS[7]]); return; }
+  if(has("kitchen","utensil","spoon")){ botSay("A tidy kitchen counter in one move — solid wood, wipes clean in seconds:", [PRODUCTS[8]]); return; }
+  if(has("wall","art","painting","canvas")){ botSay("One large canvas pulls the whole living room together — ready to hang:", [PRODUCTS[3]]); return; }
+  if(has("gift","present","shadi","wedding")){
+    botSay("For a gift, the candle set and the planter set are the safest loves — beautiful, useful, and easy to wrap:", [PRODUCTS[2], PRODUCTS[6]]);
+    return;
+  }
+  if(has("contact","human","person","whatsapp","phone","talk")){
+    botSay("Of course — a human replies Mon–Sat, 9am–9pm (PKT). The fastest route is the Contact page: your message opens in WhatsApp, ready to send.<button class='link-btn' data-chat-nav='contact'>Open the Contact page</button>");
+    return;
+  }
+  if(has("style","styling","decorate","idea","room","shelf")){
+    botSay("Our stylists swear by three rules: <b>one hero piece</b> per shelf, <b>light in layers</b> (lamp + candles + daylight), and <b>odd numbers</b> for planters. The Styling page shows each rule in a real corner.<button class='link-btn' data-chat-nav='styling'>See the styling guide</button>");
+    return;
+  }
+  if(has("story","about","who are","your shop","verde")){
+    botSay("Verde Living is a small Pakistani store with one rule: <b>nine pieces, one palette</b> — warm beige first, deep green as the accent, everything honestly priced and paid for on delivery.<button class='link-btn' data-chat-nav='story'>Read our story</button>");
+    return;
+  }
+  if(has("hello","hi","hey","salam","assalam","aoa")){
+    botSay("Wa-Alaikum-Assalam! Lovely to see you. I can find you a piece, check a price, or explain delivery and returns. What is your room missing?");
+    return;
+  }
+  if(has("thank","shukria","great","nice","good")){
+    botSay("You are most welcome. If you add anything to your cart, remember — delivery is free over Rs. 5,000 and everything is Cash on Delivery. Happy styling!");
+    return;
+  }
+  if(has("price","cost","rate","kitne","kitna")){
+    var foundP = findProducts(raw);
+    if(foundP.length){ botSay("Here is what I found on price:", foundP.slice(0,3)); return; }
+    botSay("Prices run from <b>"+fmt(1699)+"</b> (Utensil Holder) to <b>"+fmt(8999)+"</b> (Aurelia Lamp) — every piece is on sale right now. Name a piece and I will give you its exact price.");
+    return;
+  }
+  var found = findProducts(raw);
+  if(found.length){
+    botSay("Here is what matches — tap Add to put one in your cart:", found.slice(0,3));
+    return;
+  }
+  botSay("I can help with that — try me on a piece (\"vase\", \"lamp\", \"candles\"), a budget (\"under 2500\"), or the practical things: <b>delivery</b>, <b>returns</b>, <b>discount</b>, or <b>how to order</b>. For anything else, a human replies on the Contact page, Mon–Sat 9am–9pm.");
+}
+$("chatForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("chatInput").value.trim();
+  if(!v) return;
+  addMsg(v.replace(/</g,"&lt;"), "user");
+  $("chatInput").value = "";
+  botReply(v);
+});
+var chipMap = {
+  delivery: "How long does delivery take and what does it cost?",
+  bestsellers: "What are your bestsellers?",
+  discount: "Is there any discount or offer?",
+  budget: "Show me pieces under 2500",
+  returns: "What is your return policy?",
+  order: "How do I place an order?"
+};
+var chipBtns = document.querySelectorAll("[data-chip]");
+for(var cb=0; cb<chipBtns.length; cb++){
+  chipBtns[cb].addEventListener("click", function(){
+    var q = chipMap[this.getAttribute("data-chip")];
+    addMsg(q, "user");
+    botReply(q);
+  });
+}
+
+/* ---------- Product page ---------- */
+var pdId = null, pdQty = 1;
+var SALE_MINUTES = {1:95, 2:150, 3:45, 4:210, 5:75, 6:130, 7:60, 8:170, 9:110};
+var COLOURS = {
+  1:["Cream Beige","Deep Green","Beige & Green Duo"],
+  2:["Deep Green","Cream Beige"],
+  3:["Cream Beige","Deep Green"],
+  4:["Beige Canvas","Green Canvas"],
+  5:["Cream Beige","Deep Green"],
+  6:["Deep Green","Cream Beige"],
+  7:["Cream Beige","Deep Green","Mixed Beige & Green"],
+  8:["Cream Beige","Deep Green Trim"],
+  9:["Cream Beige","Deep Green"]
+};
+var SPECS = {
+  1:[["Material","Matte glazed ceramic"],["Set includes","3 vases — S, M, L"],["Heights","18 cm · 24 cm · 30 cm"],["Weight","2.1 kg (set)"],["Care","Wipe with a dry cloth"],["SKU","VL-VAS-003"]],
+  2:[["Material","Powder-coated metal · fabric shade"],["Shade","Cream beige fabric"],["Bulb","E14 warm white (included)"],["Height","42 cm"],["Cable","1.5 m with inline switch"],["SKU","VL-LAM-002"]],
+  3:[["Material","100% soy wax · glass jars"],["Set includes","6 candles, 35 g each"],["Burn time","~8 hours each"],["Fragrances","Six gentle home scents"],["Care","Trim the wick before lighting"],["SKU","VL-CAN-006"]],
+  4:[["Material","Canvas on a wooden frame"],["Size","90 × 60 cm"],["Palette","Cream beige with deep green"],["Hanging","Ready to hang · fittings included"],["Care","Dust with a soft brush"],["SKU","VL-ART-004"]],
+  5:[["Material","Chunky knit acrylic blend"],["Size","130 × 180 cm"],["Weight","1.4 kg"],["Palette","Cream beige / deep green"],["Care","Gentle hand wash · dry flat"],["SKU","VL-THR-005"]],
+  6:[["Material","Metal frame · glass mirror"],["Diameter","70 cm"],["Frame","Deep green / cream beige"],["Fitting","Secure wall fitting included"],["Weight","4.2 kg"],["SKU","VL-MIR-006"]],
+  7:[["Material","Matte ceramic with drainage"],["Set includes","5 planters, graduated sizes"],["Sizes","8 cm – 20 cm pots"],["Palette","Cream beige & deep green"],["Care","Rinse and wipe clean"],["SKU","VL-PLA-005"]],
+  8:[["Material","Hand-woven seagrass · leather handles"],["Size","38 × 28 × 30 cm"],["Capacity","Blankets, toys, laundry"],["Palette","Beige weave · green trim"],["Care","Shake out · wipe clean"],["SKU","VL-BAS-008"]],
+  9:[["Material","Solid acacia wood"],["Size","14 × 14 × 16 cm"],["Finish","Matte beige / deep green"],["Care","Wipes clean in seconds"],["Use","Spoons, spatulas, ladles"],["SKU","VL-KIT-009"]]
+};
+var saleEnded = {};
+var pdColour = "";
+var pdEndsAt = 0, pdTimerInt = null;
+function effPrice(p){ return saleEnded[p.id] ? p.was : p.price; }
+function swatchBg(name){
+  if(name === "Deep Green" || name === "Green Canvas") return "#1E3D2C";
+  if(name.indexOf("Duo") > -1 || name.indexOf("Mixed") > -1) return "linear-gradient(90deg,#F1EBDB 50%,#1E3D2C 50%)";
+  if(name.indexOf("Trim") > -1) return "linear-gradient(135deg,#F1EBDB 70%,#1E3D2C 70%)";
+  return "#F1EBDB";
+}
+function fmtClock(ms){
+  var t = Math.max(0, Math.floor(ms / 1000));
+  var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  return p2(h) + ":" + p2(m) + ":" + p2(sec);
+}
+function renderPdPriceRows(p){
+  var ended = !!saleEnded[p.id];
+  var rows = [
+    ["Price now", fmt(effPrice(p))],
+    ["Regular price", fmt(p.was)],
+    ended ? ["Sale status", "Ended — regular price applies"] : ["After the timer ends", fmt(p.was)],
+    ["You save", ended ? "—" : (fmt(p.was - p.price) + " (" + offPct(p) + "%)")],
+    ["Delivery", "3–5 working days · free over Rs. 5,000"],
+    ["Payment", "Cash on Delivery"]
+  ];
+  $("pdPriceRows").innerHTML = rows.map(function(r){ return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
+}
+function startPdTimer(p){
+  if(pdTimerInt){ clearInterval(pdTimerInt); pdTimerInt = null; }
+  if(saleEnded[p.id]){
+    $("pdTimerLabel").textContent = "Sale ended";
+    $("pdClock").textContent = "00:00:00";
+    $("pdAfter").innerHTML = "This piece is now at its <b>regular price</b>";
+    return;
+  }
+  pdEndsAt = Date.now() + (SALE_MINUTES[p.id] || 90) * 60000;
+  $("pdTimerLabel").textContent = "Sale ends in";
+  $("pdAfter").innerHTML = 'Then the price becomes <b id="pdAfterPrice">' + fmt(p.was) + "</b>";
+  function tick(){
+    var left = pdEndsAt - Date.now();
+    if(left <= 0){
+      clearInterval(pdTimerInt); pdTimerInt = null;
+      saleEnded[p.id] = true;
+      updateCartUI();
+      if(pdId === p.id){
+        $("pdPrice").textContent = fmt(p.was);
+        $("pdWas").textContent = "";
+        $("pdOff").textContent = "Sale ended";
+        renderPdExtras(p);
+        showToast("Sale ended for " + p.name + " — price updated to " + fmt(p.was));
+      }
+      return;
+    }
+    if(pdId === p.id) $("pdClock").textContent = fmtClock(left);
+  }
+  tick();
+  pdTimerInt = setInterval(tick, 1000);
+}
+function renderPdExtras(p){
+  var ended = !!saleEnded[p.id];
+  if(ended){
+    $("pdPrice").textContent = fmt(p.was);
+    $("pdWas").textContent = "";
+    $("pdOff").textContent = "Sale ended";
+  }
+  $("pdSaleBadge").style.display = ended ? "none" : "";
+  $("pdOffBadge").textContent = ended ? "Sale Ended" : (offPct(p) + "% OFF");
+  var cols = COLOURS[p.id] || ["Cream Beige","Deep Green"];
+  pdColour = cols[0];
+  $("pdColourName").textContent = pdColour;
+  $("pdSwatches").innerHTML = cols.map(function(c){
+    return '<button class="swatch' + (c === pdColour ? ' on' : '') + '" data-colour="' + c + '" aria-label="Colour ' + c + '"><i style="background:' + swatchBg(c) + '"></i></button>';
+  }).join("");
+  var sw = $("pdSwatches").querySelectorAll(".swatch");
+  for(var i = 0; i < sw.length; i++) sw[i].addEventListener("click", function(){
+    pdColour = this.getAttribute("data-colour");
+    $("pdColourName").textContent = pdColour;
+    var all = $("pdSwatches").querySelectorAll(".swatch");
+    for(var j = 0; j < all.length; j++) all[j].classList.toggle("on", all[j] === this);
+  });
+  $("pdSpecs").innerHTML = (SPECS[p.id] || []).map(function(r){ return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
+  renderPdPriceRows(p);
+  startPdTimer(p);
+}
+function bindCardViews(scope){
+  var els = scope.querySelectorAll("[data-view]");
+  for(var i=0;i<els.length;i++){
+    if(els[i]._viewBound) continue;
+    els[i]._viewBound = true;
+    els[i].addEventListener("click", function(e){
+      if(e.target && e.target.closest && e.target.closest("[data-add]")) return;
+      openProduct(parseInt(this.getAttribute("data-view"),10));
+    });
+  }
+}
+function openProduct(id){
+  var p = null;
+  for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id === id) p = PRODUCTS[i];
+  if(!p) return;
+  pdId = id; pdQty = 1; $("pdQty").textContent = "1";
+  $("pdImg").src = p.img; $("pdImg").alt = p.alt;
+  $("pdCat").textContent = p.cat + (p.badge ? " · " + p.badge : "");
+  $("pdName").textContent = p.name;
+  $("pdStars").innerHTML = starStr(Math.round(parseFloat(p.rating))) + "<span>" + p.rating + " (" + p.reviews + " reviews)</span>";
+  $("pdDesc").textContent = p.desc;
+  $("pdPrice").textContent = fmt(p.price);
+  $("pdWas").textContent = fmt(p.was);
+  $("pdOff").textContent = "−" + offPct(p) + "%";
+  renderPdExtras(p);
+  var more = PRODUCTS.filter(function(x){ return x.id !== id; }).slice(0,3);
+  $("pdMore").innerHTML = more.map(function(m, ix){ return cardHTML(m, ix, false); }).join("");
+  bindAddButtons($("pdMore")); bindCardViews($("pdMore"));
+  goToPage("product");
+}
+$("pdBack").addEventListener("click", function(){ goToPage("shop"); });
+$("pdMinus").addEventListener("click", function(){ pdQty = Math.max(1, pdQty - 1); $("pdQty").textContent = pdQty; });
+$("pdPlus").addEventListener("click", function(){ pdQty = Math.min(9, pdQty + 1); $("pdQty").textContent = pdQty; });
+$("pdAdd").addEventListener("click", function(){
+  if(pdId == null) return;
+  cart[pdId] = (cart[pdId] || 0) + pdQty;
+  updateCartUI();
+  var p = null; for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id === pdId) p = PRODUCTS[i];
+  showToast("Added to cart — " + (p ? p.name : ""));
+});
+
+/* ---------- Sections & the Showroom Stage ---------- */
+var SECTIONS = [
+  {id:"kitchen", num:"01", name:"Kitchen", tag:"Counters, kept calm", items:[9]},
+  {id:"bath", num:"02", name:"Washroom & Bath", tag:"Slow evenings, soft light", items:[3]},
+  {id:"living", num:"03", name:"Dining & Sofas", tag:"The soft seats of the house", items:[5,8]},
+  {id:"decor", num:"04", name:"Decor & Shelves", tag:"Pieces that finish a shelf", items:[1,7]},
+  {id:"lighting", num:"05", name:"Lighting", tag:"Warm light, in layers", items:[2]},
+  {id:"walls", num:"06", name:"Walls & Mirrors", tag:"Bare walls, no more", items:[4,6]}
+];
+function stageSlideHTML(p){
+  return '<article class="stage-slide">'
+    + '<button class="stage-img grade" data-stage-view="' + p.id + '" aria-label="View ' + p.name + '"><img src="' + p.img + '" alt="' + p.alt + '" draggable="false" /></button>'
+    + '<span class="stage-podium" aria-hidden="true"></span>'
+    + '<h3 class="stage-name">' + p.name + '</h3>'
+    + '<span class="stage-stars">' + starStr(Math.round(parseFloat(p.rating))) + ' <span>' + p.rating + ' · ' + p.reviews + ' reviews</span></span>'
+    + '<span class="stage-price"><s>' + fmt(p.was) + '</s>' + fmt(p.price) + '</span>'
+    + '</article>';
+}
+/* The Showroom Stage — game-shop browsing: one piece stands on the stage,
+   a swipe (or the side arrows) slides the next piece in from the right and
+   the current one out to the left, with a smooth settle. The track follows
+   the finger while dragging, then snaps to the nearest piece. Tapping the
+   piece on stage opens its own product page. */
+function createStage(){
+  var box = $("stageBox"), viewport = $("stageViewport"), track = $("stageTrack"),
+      dotsBox = $("stageDots"), countEl = $("stageCount"), hint = $("swipeHint"),
+      prev = $("stagePrev"), next = $("stageNext"),
+      viewBtn = $("stageView"), addBtn = $("stageAdd");
+  var st = {list:[], idx:0, drag:null, moved:false};
+  function apply(anim){
+    track.classList.toggle("anim", anim !== false);
+    track.style.transform = "translate3d(" + (-st.idx * 100) + "%,0,0)";
+    countEl.textContent = st.list.length ? ("Piece " + (st.idx + 1) + " of " + st.list.length) : "";
+    var ds = dotsBox.children;
+    for(var i=0;i<ds.length;i++) ds[i].classList.toggle("on", i === st.idx);
+    prev.classList.toggle("off", st.idx <= 0);
+    next.classList.toggle("off", st.idx >= st.list.length - 1);
+  }
+  function go(n){ if(st.list.length) { st.idx = Math.max(0, Math.min(st.list.length - 1, n)); apply(true); } }
+  function render(){
+    track.innerHTML = st.list.map(stageSlideHTML).join("");
+    var h = ""; for(var i=0;i<st.list.length;i++) h += "<i></i>";
+    dotsBox.innerHTML = h;
+    var imgs = track.querySelectorAll("[data-stage-view]");
+    for(var k=0;k<imgs.length;k++){
+      imgs[k].addEventListener("click", function(){
+        if(st.moved) return;
+        openProduct(parseInt(this.getAttribute("data-stage-view"),10));
+      });
+    }
+    box.classList.toggle("single", st.list.length < 2);
+    hint.style.display = st.list.length < 2 ? "none" : "flex";
+    apply(false);
+  }
+  prev.addEventListener("click", function(){ go(st.idx - 1); });
+  next.addEventListener("click", function(){ go(st.idx + 1); });
+  viewBtn.addEventListener("click", function(){ if(st.list[st.idx]) openProduct(st.list[st.idx].id); });
+  addBtn.addEventListener("click", function(){ if(st.list[st.idx]) addToCart(st.list[st.idx].id); });
+  viewport.addEventListener("pointerdown", function(e){
+    if(!st.list.length) return;
+    st.drag = {x:e.clientX, base:-st.idx * viewport.clientWidth};
+    st.moved = false;
+    track.classList.remove("anim");
+    if(viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener("pointermove", function(e){
+    if(!st.drag) return;
+    var dx = e.clientX - st.drag.x;
+    if(Math.abs(dx) > 6) st.moved = true;
+    var min = -(st.list.length - 1) * viewport.clientWidth;
+    var pos = st.drag.base + dx;
+    if(pos > 0) pos = pos * 0.35;
+    if(pos < min) pos = min + (pos - min) * 0.35;
+    track.style.transform = "translate3d(" + pos + "px,0,0)";
+  });
+  function endDrag(e){
+    if(!st.drag) return;
+    var dx = e.clientX - st.drag.x;
+    st.drag = null;
+    if(dx <= -56) go(st.idx + 1);
+    else if(dx >= 56) go(st.idx - 1);
+    else apply(true);
+    setTimeout(function(){ st.moved = false; }, 80);
+  }
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", function(){
+    if(!st.drag) return;
+    st.drag = null; apply(true);
+    setTimeout(function(){ st.moved = false; }, 80);
+  });
+  viewport.addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft") go(st.idx - 1);
+    if(e.key === "ArrowRight") go(st.idx + 1);
+  });
+  window.addEventListener("resize", function(){ apply(false); });
+  return { setList: function(list){ st.list = list; st.idx = 0; render(); } };
+}
+var stageCtl = createStage();
+function sectionProducts(sec){
+  var out = [];
+  for(var i=0;i<sec.items.length;i++)
+    for(var j=0;j<PRODUCTS.length;j++)
+      if(PRODUCTS[j].id === sec.items[i]) out.push(PRODUCTS[j]);
+  return out;
+}
+function openSection(id){
+  var sec = null;
+  for(var i=0;i<SECTIONS.length;i++) if(SECTIONS[i].id === id) sec = SECTIONS[i];
+  if(!sec) return;
+  var list = sectionProducts(sec);
+  $("ballCatLabel").textContent = "Section " + sec.num;
+  $("ballTitle").textContent = sec.name;
+  $("ballTag").textContent = sec.tag;
+  stageCtl.setList(list);
+  goToPage("ball");
+}
+$("ballBack").addEventListener("click", function(){ goToPage("home"); });
+var secTiles = document.querySelectorAll("[data-section]");
+for(var sti=0; sti<secTiles.length; sti++){
+  secTiles[sti].addEventListener("click", function(){
+    openSection(this.getAttribute("data-section"));
+  });
+  secTiles[sti].addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); this.click(); }
+  });
+}
+
+/* ---------- Init ---------- */
+renderFilters();
+renderProducts(true);
+renderFeatured();
+updateCartUI();
+observeReveals();
+</script>
+</body>
+</html>
